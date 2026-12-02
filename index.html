@@ -4,12 +4,12 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="MonoHair 独立复现与剪烫反向规划：从三维发丝重建，到由目标发型反推剪烫步骤。" />
-    <meta property="og:title" content="MonoHair 复现 · 从影像，到发丝" />
+    <meta name="description" content="三维发型实验室：从发丝重建到剪烫规划。" />
+    <meta property="og:title" content="HAIR LAB · 三维发型实验室" />
     <meta property="og:description" content="拖动查看剪发几何对比，了解如何根据目标发型反推剪烫步骤，并查看单案例实验结果。" />
     <meta property="og:image" content="https://gwenstadii.github.io/monohair-io/static/assets/monohair/hair-principles-poster.jpg" />
     <meta name="theme-color" content="#101114" />
-    <title id="title">MonoHair 复现 · 发丝重建与剪烫规划</title>
+    <title id="title">HAIR LAB · 三维发型实验室</title>
 
     <!-- Icon -->
     <link rel="icon" type="image/svg+xml" href="static/assets/monohair.svg" />
@@ -56,7 +56,7 @@
     <!-- Navigation-->
     <nav class="header navbar navbar-expand-lg navbar-light fixed-top" id="mainNav" aria-label="项目导航">
         <div class="container px-5">
-            <a id="page-top-title" class="navbar-brand fw-bold" href="#page-top">MonoHair 复现</a>
+            <a id="page-top-title" class="navbar-brand fw-bold" href="#page-top">HAIR LAB</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive"
                 aria-controls="navbarResponsive" aria-expanded="false" aria-label="展开或收起导航">
                 菜单
@@ -73,21 +73,21 @@
         <div class="top-section-bg" aria-hidden="true"></div>
         <div class="top-section-content">
             <div class="container px-5 project-hero">
+                <h1>MAKE IT YOURS<span>.</span></h1>
                 <div class="project-intro">
-                    <p class="project-eyebrow">MONOHAIR / CVPR 2024 独立复现</p>
-                    <h1>从影像，<br>到<span>发丝。</span></h1>
-                    <p class="project-lead">从单目视频重建三维发丝，再用目标发型反推剪发、烫发和定型步骤。</p>
+                    <p class="project-eyebrow">HAIR LAB / 三维发型实验室</p>
+                    <h2>一束头发，<br>由你重新定义。</h2>
+                    <p class="project-lead">从影像重建发丝，再从目标发型反推剪发、烫发和定型步骤。</p>
                     <div class="project-actions">
                         <a class="project-primary" href="#film"><span aria-hidden="true">▶</span> 观看原理短片</a>
                         <a class="project-secondary" href="#planning">看剪烫如何规划 <span aria-hidden="true">↓</span></a>
                     </div>
                 </div>
                 <figure class="portrait" data-portrait>
-                    <div class="portrait-bar"><span><i aria-hidden="true"></i> STRAND VIEWER</span><span>01 / BIG WAVY</span></div>
                     <div class="portrait-stage">
-                        <img class="portrait-poster" src="static/assets/monohair/portrait-poster.jpg" width="960" height="960" alt="公开假发样例的三维长卷发头模">
+                        <img class="portrait-poster" src="static/assets/monohair/portrait-still.webp" width="480" height="480" alt="公开假发样例的三维长卷发头模">
+                        <div class="portrait-frames" role="img" aria-label="长卷发头模的 360° 预渲染展示" hidden></div>
                         <p class="portrait-status" role="status"></p>
-                        <button class="portrait-load" type="button" hidden>加载全量发丝</button>
                     </div>
                     <div class="portrait-tools" hidden>
                         <div class="portrait-views" role="group" aria-label="三维头模视角">
@@ -96,8 +96,9 @@
                             <button type="button" data-view="back">背面</button>
                         </div>
                         <button type="button" data-spin aria-pressed="false">自动旋转</button>
+                        <button class="portrait-load" type="button" hidden>加载实时三维</button>
                     </div>
-                    <figcaption>173,205 根发丝 · 自然高光 · 公开假发样例</figcaption>
+                    <figcaption><span>BIG WAVY / 173,205 根发丝</span><span>拖动观察 · 360°</span></figcaption>
                     <noscript><p>启用 JavaScript 后可旋转查看三维头模。</p></noscript>
                 </figure>
             </div>
@@ -109,7 +110,7 @@
         </div>
     </section>
 
-    <noscript><p class="container px-5 py-4">请启用 JavaScript 查看完整内容，或访问 <a href="https://github.com/Snowflake-Pink/monohair-repro">复现仓库</a>。</p></noscript>
+    <noscript><p class="container px-5 py-4">启用 JavaScript 后可观看原理短片、旋转头模及查看实验内容。</p></noscript>
     <main id="sections" tabindex="-1"></main>
 
     <section class="project-comparison" id="comparison" aria-labelledby="comparison-heading">
@@ -150,10 +151,8 @@
     <!-- Footer-->
     <footer class="project-footer">
         <div class="container footer-content">
-            <div id="copyright-text">MonoHair 独立复现与下游实验 · 非官方项目页</div>
+            <div id="copyright-text">HAIR LAB / 三维发型实验室</div>
             <div class="footer-links">
-                <a id="github-link" href="https://github.com/Snowflake-Pink/monohair-repro">复现仓库</a>
-                <a id="license-link" href="LICENSE">模板许可证</a>
                 <a href="#page-top">回到顶部 ↑</a>
             </div>
         </div>

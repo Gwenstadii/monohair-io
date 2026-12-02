@@ -1,12 +1,6 @@
-title: MonoHair 复现 · 发丝重建与剪烫规划
-page-top-title: MonoHair 复现
-copyright-text: MonoHair 独立复现与下游实验 · 非官方项目页
-github-link:
-  text: 复现仓库
-  href: https://github.com/Snowflake-Pink/monohair-repro
-license-link:
-  text: 模板许可证
-  href: LICENSE
+title: HAIR LAB · 三维发型实验室
+page-top-title: HAIR LAB
+copyright-text: HAIR LAB / 三维发型实验室
 sections:
   - id: film
     nav: 原理短片
@@ -24,7 +18,3 @@ sections:
     nav: 复现结果
     eyebrow: 04 / 重建记录
     title: 和作者发布的结果有多接近？
-  - id: home
-    nav: 项目与来源
-    eyebrow: 05 / 资料索引
-    title: 项目与来源

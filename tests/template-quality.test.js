@@ -41,7 +41,8 @@ assert.match(scripts, /typesetPromise/, 'MathJax should be invoked with typesetP
 assert.equal(/MathJax\.typeset\(\)/.test(scripts), false, 'MathJax.typeset() should not be called repeatedly per section');
 assert.equal(/const\s+section_names\s*=/.test(scripts), false, 'section list should come from configuration instead of a JS constant');
 assert.equal(/^nav:\s*$/m.test(config), false, 'navigation should be derived from sections instead of a separate nav list');
-assert.deepEqual(projectConfig.sections.map(({ id }) => id), ['film', 'planning', 'demos', 'results', 'home']);
+assert.deepEqual(projectConfig.sections.map(({ id }) => id), ['film', 'planning', 'demos', 'results']);
+assert.doesNotMatch(index.replace(/<[^>]*>/g, '') + config, /monohair|项目与来源/i, 'removed project name and source navigation must not reappear');
 assert.equal(/sections:\n(?:\s+-\s+\w+\n?)+$/m.test(config), false, 'sections should not be a plain string list');
 assert.equal(/<ul class="navbar-nav ms-auto me-4 my-3 my-lg-0">\s*<li/s.test(index), false, 'navigation items should be rendered from configuration');
 assert.match(index, /<main id="sections"[^>]*><\/main>/, 'content sections should be rendered into a single sections container');
@@ -60,6 +61,7 @@ const planning = rendered[1];
 const portrait = require('node:zlib').gunzipSync(fs.readFileSync(path.join(root, 'static/assets/monohair/portrait.bin.gz')));
 assert.equal(portrait.toString('ascii', 0, 4), 'MHP1');
 assert.equal(portrait.readUInt32LE(4), 173205, 'portrait must keep all usable strands');
+assert.ok(fs.statSync(path.join(root, 'static/assets/monohair/portrait-turntable.webp')).size > 0, 'WebGL-independent 360 preview must be available');
 assert.match(planning, /<img[^>]*planning-method\.svg[^>]*alt="[^"]+"/, 'method figure should include a text alternative');
 assert.deepEqual([...planning.matchAll(/<meter[^>]*value="([\d.]+)"/g)].map((match) => match[1]), ['0.452', '0.588', '0.632', '0.758', '0.846', '0.943']);
 assert.match(planning, /0\.919 不是可执行的理发方案/, 'constrained evaluation should distinguish the shortcut score');
@@ -91,7 +93,7 @@ assert.match(mainCss, /\.page-skeleton\s*\{[\s\S]*top:\s*25rem/, 'section skelet
 assert.match(mainCss, /\.page-skeleton\s*\{[\s\S]*padding-top:\s*2\.4rem/, 'section skeleton placeholders should sit one text line lower');
 assert.match(mainCss, /\.site-loading \.top-section\s*\{[\s\S]*linear-gradient/, 'hero background should keep a loading placeholder');
 assert.match(mainCss, /\.site-loading \.top-section::after\s*\{[\s\S]*animation:\s*skeleton-shimmer/, 'hero background placeholder should shimmer while loading');
-assert.match(index, /id="page-top-title"[^>]*>MonoHair 复现<\/a>/, 'navbar brand should identify the project before config loads');
+assert.match(index, /id="page-top-title"[^>]*>HAIR LAB<\/a>/, 'navbar brand should identify the project before config loads');
 assert.match(mainCss, /\.page-skeleton\s*\{[\s\S]*z-index:\s*8000/, 'section skeleton should stay below the avatar layer');
 assert.match(mainCss, /#avatar\s*\{[\s\S]*z-index:\s*9000/, 'avatar should stay above the section skeleton while loading');
 assert.match(mainCss, /\.skeleton-block\s*\{[\s\S]*max-width:\s*100%/, 'skeleton blocks should never overflow their container');

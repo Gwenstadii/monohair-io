@@ -8,5 +8,3 @@
 > **参考基线 · 2.40 mm**
 >
 > 这是作者发布的 `big_wavy1` 两版结果（`full` 与 `full1`）之间的距离，不是对真实发丝几何的测量。
-
-[查看复现记录与完整指标 ↗](https://github.com/Snowflake-Pink/monohair-repro)
