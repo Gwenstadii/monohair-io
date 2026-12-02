@@ -4,4 +4,4 @@
 - [剪发演示与交接记录](https://github.com/Snowflake-Pink/monohair-repro/tree/codex/agent-haircut-handover/docs/handover)
 - 原始研究：[MonoHair 项目页](https://keyuwu-cs.github.io/MonoHair/) · [论文](https://arxiv.org/abs/2403.18356) · [上游代码](https://github.com/KeyuWu-CS/MonoHair)
 
-发丝及头模源自 MonoHair 样例；本站收录的派生渲染与视频按[展示材料说明](https://github.com/Snowflake-Pink/monohair-repro/tree/codex/agent-haircut-handover/docs/handover)用于非商业课程与研究展示，遵循 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。站点模板的 MIT 许可证不覆盖这些媒体。
+旋转头模使用 MonoHair 的公开波浪长发假发样例和配套头模，不含真人扫描。其派生显示模型与剪发演示按[展示材料说明](https://github.com/Snowflake-Pink/monohair-repro/tree/codex/agent-haircut-handover/docs/handover)用于非商业教学与研究，遵循 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。站点模板的 MIT 许可证不覆盖这些媒体。

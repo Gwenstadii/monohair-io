@@ -41,7 +41,7 @@ assert.match(scripts, /typesetPromise/, 'MathJax should be invoked with typesetP
 assert.equal(/MathJax\.typeset\(\)/.test(scripts), false, 'MathJax.typeset() should not be called repeatedly per section');
 assert.equal(/const\s+section_names\s*=/.test(scripts), false, 'section list should come from configuration instead of a JS constant');
 assert.equal(/^nav:\s*$/m.test(config), false, 'navigation should be derived from sections instead of a separate nav list');
-assert.deepEqual(projectConfig.sections.map(({ id }) => id), ['planning', 'demos', 'results', 'home']);
+assert.deepEqual(projectConfig.sections.map(({ id }) => id), ['film', 'planning', 'demos', 'results', 'home']);
 assert.equal(/sections:\n(?:\s+-\s+\w+\n?)+$/m.test(config), false, 'sections should not be a plain string list');
 assert.equal(/<ul class="navbar-nav ms-auto me-4 my-3 my-lg-0">\s*<li/s.test(index), false, 'navigation items should be rendered from configuration');
 assert.match(index, /<main id="sections"[^>]*><\/main>/, 'content sections should be rendered into a single sections container');
@@ -52,12 +52,18 @@ const rendered = projectConfig.sections.map(({ id, nav, title }) => {
   assert.ok(nav && title, `missing display text for ${id}`);
   return parse(read(`contents/${id}.md`), { mangle: false, headerIds: false });
 });
-assert.equal([...rendered[1].matchAll(/<video\b[^>]*\bcontrols\b/g)].length, 2, 'both demos should have playback controls');
-assert.match(rendered[2], /<table>/, 'results should render as a table');
-const planning = rendered[0];
+assert.match(rendered[0], /<video controls playsinline preload="none"[^>]*hair-principles-4k\.mp4/, 'film should not load or autoplay before the viewer plays it');
+assert.ok(fs.statSync(path.join(root, 'static/assets/monohair/hair-principles-4k.mp4')).size < 100 * 1024 ** 2, 'film must fit the GitHub file size limit');
+assert.equal([...rendered[2].matchAll(/<video\b[^>]*\bcontrols\b/g)].length, 2, 'both demos should have playback controls');
+assert.match(rendered[3], /<table>/, 'results should render as a table');
+const planning = rendered[1];
+const portrait = require('node:zlib').gunzipSync(fs.readFileSync(path.join(root, 'static/assets/monohair/portrait.bin.gz')));
+assert.equal(portrait.toString('ascii', 0, 4), 'MHP1');
+assert.equal(portrait.readUInt32LE(4), 173205, 'portrait must keep all usable strands');
 assert.match(planning, /<img[^>]*planning-method\.svg[^>]*alt="[^"]+"/, 'method figure should include a text alternative');
 assert.deepEqual([...planning.matchAll(/<meter[^>]*value="([\d.]+)"/g)].map((match) => match[1]), ['0.452', '0.588', '0.632', '0.758', '0.846', '0.943']);
 assert.match(planning, /0\.919 不是可执行的理发方案/, 'constrained evaluation should distinguish the shortcut score');
+assert.match(planning, /<table>[\s\S]*?0\.789[\s\S]*?0\.810[\s\S]*?0\.846[\s\S]*?0\.919[\s\S]*?<\/table>/, 'Agent results should be grouped by matching dry-trim constraints');
 for (const [, asset] of [index, ...rendered].join('\n').matchAll(/\b(?:src|href|poster)="([^"#:]+)"/g)) {
   const resolved = new URL(asset, projectBase);
   assert.ok(resolved.href.startsWith(projectBase.href), `${asset} must resolve inside the project site`);

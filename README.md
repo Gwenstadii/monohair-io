@@ -1,15 +1,16 @@
 # MonoHair 复现 · 项目展示页
 
-中文版静态展示页，包含可切换视角的剪前／剪后对比、剪烫反向规划摘要及重绘图表、剪发视频和两个重建样例的指标。无需后端或模型权重。
+中文版静态展示页，包含 4K 发丝原理短片、可旋转的全量发丝头模、剪前／剪后对比、剪烫反向规划和复现指标。无需后端或模型权重。
 
 ## 预览与部署
 
-在仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，打开 `http://127.0.0.1:8000/`。模板通过 `fetch` 读取内容，请用 HTTP 预览，不要直接双击 `index.html`。
+在仓库根目录运行 `python tools/preview-site.py`，打开 `http://127.0.0.1:8000/`。预览服务会为 Windows 正确设置 JavaScript 模块的内容类型；请勿直接双击 `index.html`。
 
 提交并推送到 `Gwenstadii/monohair-io` 的 `main` 后，在 **Settings → Pages** 选择 **Deploy from a branch → main → / (root)**。默认项目站地址为 `https://gwenstadii.github.io/monohair-io/`。本地资源使用相对路径，无需构建步骤。
 
 - 内容与导航：`contents/config.yml` 和各节的 Markdown。
-- 展示素材：`static/assets/monohair/`，仅收录项目交接材料中的渲染和 MP4，不含原始数据或私有权重。
+- 展示素材：`static/assets/monohair/` 存放经网页优化的 4K MP4（保留原音轨）、渲染及公开假发样例的派生显示模型。不含真人头模、原始 `.hair` 或私有权重。
+- 旋转头模：`static/js/portrait.js`。沿用工作台的自然高光发丝材质和全量显示曲线（保留 173,205 根发丝，简化内部采样点）；WebGL 不可用时仍能看静态预览。可用 `python tools/export-portrait.py <monohair-repro 路径> static/assets/monohair/portrait.bin.gz` 重新导出。
 - 页面样式：`static/css/project.css`。
 - 对比滑杆与视频切换：`static/js/project.js`；对比图沿用交接材料的 `simulated_comparison.png`。
 - 反向规划：`contents/planning.md`。展示研究初稿中的方法、单案例测量和限制；未收录仅限组内使用的真人面部渲染。

@@ -8,19 +8,23 @@ license-link:
   text: 模板许可证
   href: LICENSE
 sections:
+  - id: film
+    nav: 原理短片
+    eyebrow: 01 / 原理短片
+    title: 让发丝方向看得见
   - id: planning
     nav: 剪烫规划
-    eyebrow: 01 / 反向规划
+    eyebrow: 02 / 反向规划
     title: 给定一个发型，怎么剪出来？
   - id: demos
     nav: 剪发演示
-    eyebrow: 02 / 剪发放映室
+    eyebrow: 03 / 剪发放映室
     title: 同一组发丝，两种剪法。
   - id: results
     nav: 复现结果
-    eyebrow: 03 / 重建记录
+    eyebrow: 04 / 重建记录
     title: 和作者发布的结果有多接近？
   - id: home
     nav: 项目与来源
-    eyebrow: 04 / 资料索引
+    eyebrow: 05 / 资料索引
     title: 项目与来源
