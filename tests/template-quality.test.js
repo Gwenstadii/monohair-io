@@ -28,6 +28,18 @@ assert.equal(index.includes(' md5'), false, 'invalid md5 class should not be use
 assert.match(index, /role="img" aria-label="[^"]+"/, 'comparison should have a text equivalent');
 assert.match(index, /<label for="specimen-split">/, 'comparison slider should have a visible label');
 assert.equal([...index.matchAll(/name="specimen-view"/g)].length, 3, 'comparison should offer three views');
+const comparison = index.match(/<section [^>]*id="comparison"[\s\S]*?<\/section>/)[0];
+assert.equal([...comparison.matchAll(/width="1600" height="1120"/g)].length, 2);
+for (const angle of ['front', 'side', 'back']) {
+  const matched = [...comparison.matchAll(new RegExp('data-' + angle + '="([^"]+)"', 'g'))].map(([, file]) => file);
+  assert.deepEqual(matched.map(file => path.basename(file)), ['lob-' + angle + '-after.webp', 'lob-' + angle + '-before.webp']);
+  for (const file of matched) {
+    assert.ok(fs.statSync(path.join(root, file)).size > 0, 'both comparison images must exist for ' + angle);
+  }
+}
+const outro = index.match(/<section [^>]*id="outro"[\s\S]*?<\/section>/)[0];
+assert.match(outro, /href="#film"/);
+assert.match(outro, /href="#showcase"/);
 assert.equal(mainCss.includes('background-size: fill'), false, 'background-size: fill is invalid CSS');
 assert.equal(index.includes('github.com/senli1073'), false, 'template should not hard-code the original author GitHub URL');
 assert.equal(/<section[^>]+class="top-section"[^>]+style=/.test(index), false, 'hero background should not be defined with inline styles');

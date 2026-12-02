@@ -4,12 +4,36 @@ function initSpecimen(root) {
     const stage = root.querySelector('.specimen-stage');
     const picker = root.querySelector('.view-picker');
     const slider = root.querySelector('input[type="range"]');
+    const message = root.querySelector('.specimen-message');
+    const layers = [...stage.querySelectorAll('.specimen-layer')];
+    let viewRequest = 0;
 
-    function updateView() {
+    async function updateView() {
         const view = picker.querySelector('input:checked');
-        const angle = view.parentElement.textContent.trim();
+        const request = ++viewRequest;
+        message.textContent = '';
+        if (view.value === stage.dataset.view) return;
+
+        const sources = layers.map(layer => layer.dataset[view.value]);
+        message.textContent = '正在加载视角…';
+        try {
+            await Promise.all(sources.map(source => {
+                const preview = new Image();
+                preview.src = source;
+                return preview.decode();
+            }));
+        } catch {
+            if (request !== viewRequest) return;
+            picker.querySelector('input[value="' + stage.dataset.view + '"]').checked = true;
+            message.textContent = '视角加载失败，请再试一次。';
+            return;
+        }
+        if (request !== viewRequest) return;
+        layers.forEach((layer, index) => { layer.src = sources[index]; });
         stage.dataset.view = view.value;
-        stage.setAttribute('aria-label', `${angle}正交渲染对比：左侧为剪前波浪长发，右侧为剪后短发`);
+        const angle = view.parentElement.textContent.trim();
+        stage.setAttribute('aria-label', `${angle}对照，左侧为剪前波浪长发，右侧为剪后的分层锁骨发`);
+        message.textContent = '';
     }
 
     function updateSplit() {
@@ -34,7 +58,6 @@ function initSpecimen(root) {
         if (stage.hasPointerCapture(event.pointerId)) dragSplit(event);
     });
     stage.classList.add('is-interactive');
-    updateView();
     updateSplit();
     picker.hidden = false;
     slider.parentElement.hidden = false;

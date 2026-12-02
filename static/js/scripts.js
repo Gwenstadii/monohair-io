@@ -357,9 +357,8 @@ window.addEventListener('DOMContentLoaded', event => {
             return Promise.all(getConfiguredSections(yml).map(loadMarkdownSection));
         })
         .then(() => {
-            const planning = document.getElementById('planning');
-            const comparison = document.getElementById('comparison');
-            if (planning && comparison) planning.after(comparison);
+            const finalSections = ['comparison', 'outro'].map(id => document.getElementById(id)).filter(Boolean);
+            document.getElementById('sections')?.append(...finalSections);
             initPrinciplesFilm(document.getElementById('film'));
             activateScrollSpy();
             document.getElementById(window.location.hash.slice(1))?.scrollIntoView();

@@ -175,37 +175,57 @@
 
     <section class="project-comparison" id="comparison" aria-labelledby="comparison-heading">
         <div class="container comparison-layout">
-            <div>
-                <p class="project-eyebrow">GEOMETRY / BEFORE &amp; AFTER</p>
-                <h2 id="comparison-heading">剪掉哪些发丝？</h2>
-                <p>切换正面、侧面和背面，拖动分割线观察同一相机与尺度下的剪前／剪后轮廓。</p>
-            </div>
+            <header class="comparison-heading">
+                <div>
+                    <p class="project-eyebrow">剪前／剪后</p>
+                    <h2 id="comparison-heading">剪掉哪些发丝？</h2>
+                </div>
+                <p>以分层锁骨发为例。切换视角，拖动分割线，观察发尾长度、颈侧轮廓和顶区层次的变化。</p>
+            </header>
             <figure class="specimen" data-specimen>
-                    <div class="specimen-bar">
-                        <div class="specimen-id"><span aria-hidden="true"></span> 样本 <b>big_wavy1</b></div>
-                        <fieldset class="view-picker" aria-label="观察角度" hidden>
-                            <label><input type="radio" name="specimen-view" value="front"><span>正面</span></label>
-                            <label><input type="radio" name="specimen-view" value="side" checked><span>侧面</span></label>
-                            <label><input type="radio" name="specimen-view" value="back"><span>背面</span></label>
-                        </fieldset>
+                <div class="specimen-bar">
+                    <strong>分层锁骨发</strong>
+                    <fieldset class="view-picker" aria-label="观察角度" hidden>
+                        <label><input type="radio" name="specimen-view" value="front" checked><span>正面</span></label>
+                        <label><input type="radio" name="specimen-view" value="side"><span>侧面</span></label>
+                        <label><input type="radio" name="specimen-view" value="back"><span>背面</span></label>
+                    </fieldset>
+                </div>
+                <div class="specimen-stage" data-view="front" role="img" aria-label="正面对照，左侧为剪前波浪长发，右侧为剪后的分层锁骨发">
+                    <img class="specimen-layer" src="static/assets/monohair/lob-front-after.webp"
+                        data-front="static/assets/monohair/lob-front-after.webp" data-side="static/assets/monohair/lob-side-after.webp" data-back="static/assets/monohair/lob-back-after.webp"
+                        width="1600" height="1120" alt="" loading="lazy" decoding="async" draggable="false">
+                    <div class="specimen-reveal">
+                        <img class="specimen-layer" src="static/assets/monohair/lob-front-before.webp"
+                            data-front="static/assets/monohair/lob-front-before.webp" data-side="static/assets/monohair/lob-side-before.webp" data-back="static/assets/monohair/lob-back-before.webp"
+                            width="1600" height="1120" alt="" loading="lazy" decoding="async" draggable="false">
                     </div>
-                    <div class="specimen-stage" data-view="side" role="img" aria-label="侧面正交渲染对比：左侧为剪前波浪长发，右侧为剪后短发">
-                        <img class="specimen-layer specimen-after" src="static/assets/monohair/strand-comparison.png" width="1800" height="1400" alt="">
-                        <div class="specimen-reveal"><img class="specimen-layer specimen-before" src="static/assets/monohair/strand-comparison.png" width="1800" height="1400" alt=""></div>
-                        <span class="specimen-label specimen-label-before" aria-hidden="true">剪前</span>
-                        <span class="specimen-label specimen-label-after" aria-hidden="true">剪后</span>
-                        <span class="specimen-split" aria-hidden="true"></span>
-                    </div>
-                    <div class="specimen-controls" hidden>
-                        <label for="specimen-split">拖动对比剪前／剪后</label>
-                        <input id="specimen-split" type="range" min="0" max="100" value="52" aria-valuetext="剪前占 52%">
-                    </div>
-                    <figcaption>早期几何剪发演示 · 同一相机与尺度 · 采样 6,000 根发丝</figcaption>
+                    <span class="specimen-label specimen-label-before" aria-hidden="true">剪前</span>
+                    <span class="specimen-label specimen-label-after" aria-hidden="true">剪后</span>
+                    <span class="specimen-split" aria-hidden="true"></span>
+                </div>
+                <div class="specimen-controls" hidden>
+                    <label for="specimen-split">拖动对比分割线</label>
+                    <input id="specimen-split" type="range" min="0" max="100" value="50" aria-valuetext="剪前占 50%">
+                </div>
+                <figcaption>同一头模、机位与尺度 · 按剪发方案渲染<span class="specimen-message" role="status"></span></figcaption>
             </figure>
         </div>
     </section>
-    <!-- Top Section -->
 
+    <section class="project-outro" id="outro" aria-labelledby="outro-heading">
+        <div class="container outro-layout">
+            <div class="outro-copy">
+                <h2 id="outro-heading">从一根发丝，<br>到一个发型。</h2>
+                <p>从影像读出方向，再把方向连成三维发丝。有了这些曲线，就能比较剪发、烫发和定型如何改变同一组发丝的形状。</p>
+                <nav class="outro-links" aria-label="回看实验内容">
+                    <a href="#film">回看原理短片 <span aria-hidden="true">↑</span></a>
+                    <a href="#showcase">回看步骤演示 <span aria-hidden="true">↑</span></a>
+                </nav>
+            </div>
+            <img class="outro-detail" src="static/assets/monohair/lob-strand-detail.webp" width="490" height="560" alt="" loading="lazy" decoding="async">
+        </div>
+    </section>
 
     <!-- Footer-->
     <footer class="project-footer">
