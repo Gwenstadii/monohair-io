@@ -3,7 +3,7 @@ const content_dir = 'contents/'
 const config_file = 'config.yml'
 
 const allowedUrlProtocols = ['http:', 'https:', 'mailto:', 'tel:'];
-const configOnlyKeys = ['nav', 'sections', 'backgrounds', 'background-interval-ms', 'background-overlay'];
+const configOnlyKeys = ['nav', 'sections', 'page-links', 'backgrounds', 'background-interval-ms', 'background-overlay'];
 
 function stringifyValue(value) {
     return value == null ? '' : value.toString();
@@ -88,14 +88,15 @@ function normalizeSections(sections) {
 
 function getNavigationItems(yml) {
     const sections = normalizeSections(yml.sections);
+    const pages = Array.isArray(yml['page-links']) ? yml['page-links'] : [];
     if (sections.length > 0) {
         return sections.map((section) => ({
             text: section.nav,
             href: section.href,
-        }));
+        })).concat(pages);
     }
 
-    return Array.isArray(yml.nav) ? yml.nav : [];
+    return (Array.isArray(yml.nav) ? yml.nav : []).concat(pages);
 }
 
 function activateScrollSpy() {

@@ -1,0 +1,139 @@
+:root {
+    color-scheme: dark;
+    --bg: #101114;
+    --fg: #f0ede7;
+    --muted: #b2ada7;
+    --line: #36363b;
+    --accent: #e4b38a;
+    --mono: ui-monospace, Consolas, monospace;
+    --serif: "Noto Serif CJK SC", "Songti SC", SimSun, Georgia, serif;
+    font-family: system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 0; }
+[hidden] { display: none !important; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { color: inherit; font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.lab-top, .lab-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 1.35rem;
+    padding: 1rem max(1.25rem, calc((100% - 72rem) / 2));
+}
+.lab-top { border-bottom: 1px solid var(--line); }
+.lab-top nav { display: flex; flex-wrap: wrap; gap: .35rem clamp(.65rem, 3vw, 1.65rem); font-size: .875rem; }
+.lab-brand { white-space: nowrap; font-size: 1.15rem; font-weight: 750; letter-spacing: -.035em; }
+.lab-brand span, .lab-top a:hover, .lab-top [aria-current] { color: var(--accent); }
+.lab-top [aria-current] { text-decoration: underline; text-underline-offset: .4em; }
+
+.lab-lead { max-width: 76rem; margin: 0 auto; padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 2.5rem) 0; }
+.lab-kicker, .lab-meta, .lab-help, .lab-footer { font-family: var(--mono); font-size: .75rem; line-height: 1.6; }
+.lab-kicker { color: var(--accent); letter-spacing: .1em; margin: 0 0 .6rem; }
+.lab-lead h1 { margin: 0; font: 700 clamp(2rem, 6vw, 4rem)/1.16 var(--serif); letter-spacing: -.04em; text-wrap: balance; }
+.lab-lead > p:last-child { margin: .8rem 0 0; color: var(--muted); line-height: 1.7; text-wrap: pretty; }
+
+.lab-carousel { --card-width: min(67vw, 52rem); --lift: 1.9rem; position: relative; margin: .7rem auto 0; }
+.lab-viewport { position: relative; padding: var(--lift) 0 2.2rem; overflow: hidden; }
+.lab-deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; max-width: 76rem; margin: auto; padding: 0 1.25rem; }
+.lab-carousel.is-ready .lab-viewport {
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.lab-carousel.is-ready .lab-deck {
+    position: relative;
+    display: block;
+    max-width: none;
+    padding: 0;
+    height: calc(var(--card-width) * 9 / 16);
+    touch-action: pan-y;
+    user-select: none;
+    perspective: 1800px;
+}
+.lab-slide, .lab-player {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: .65rem;
+    background: #1b1d21;
+    box-shadow: 0 0 0 1px #fff2, 0 15px 26px #0007;
+}
+.lab-slide { position: relative; }
+.lab-carousel.is-ready .lab-slide {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: var(--card-width);
+    transition: transform .63s cubic-bezier(.22,.8,.24,1), opacity .44s;
+}
+.lab-deck.dragging, .lab-deck.dragging .lab-slide { cursor: grabbing; }
+.lab-deck.dragging .lab-slide, .lab-deck.instant .lab-slide { transition: none; }
+.lab-slide img, .lab-player video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lab-slide img { pointer-events: none; }
+.lab-player video { object-fit: contain; }
+.lab-slide:not(.is-focus) .lab-play { display: none; }
+.lab-carousel:not(.is-ready) .lab-play { display: inline-flex; }
+.lab-play {
+    position: absolute;
+    inset: auto auto 1rem 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .6rem 1rem;
+    border-radius: 999px;
+    background: #111217ed;
+    border: 1px solid #fff5;
+    font-size: .85rem;
+    font-weight: 650;
+    white-space: nowrap;
+    transform: translateX(-50%);
+}
+.lab-slide:hover .lab-play, .lab-slide:focus-visible .lab-play { color: #161211; background: var(--accent); }
+.lab-player { position: absolute; z-index: 12; left: 50%; top: var(--lift); width: var(--card-width); transform: translateX(-50%); }
+.lab-close, .lab-arrow { display: grid; place-items: center; border-radius: 50%; border: 1px solid #fff5; background: #17191eee; }
+.lab-close { position: absolute; top: .55rem; right: .55rem; width: 2.2rem; height: 2.2rem; font-size: 1.25rem; }
+.lab-arrow {
+    position: absolute;
+    top: calc(var(--lift) + var(--card-width) * 9 / 32);
+    z-index: 15;
+    width: 2.65rem;
+    height: 2.65rem;
+    padding: 0 0 .18rem;
+    font-size: 1.8rem;
+    line-height: 1;
+    transform: translate(-50%,-50%);
+}
+.lab-prev { left: calc(50% - var(--card-width) / 2); }
+.lab-next { left: calc(50% + var(--card-width) / 2); }
+.lab-arrow:hover:not(:disabled), .lab-close:hover { color: #161211; background: var(--accent); }
+.lab-arrow:disabled { opacity: 0; pointer-events: none; }
+.lab-dots { display: flex; justify-content: center; gap: .3rem; }
+.lab-dots button { position: relative; width: 1.7rem; min-height: 1.6rem; border: 0; padding: 0; background: transparent; }
+.lab-dots button::after { content: ''; position: absolute; inset: .72rem .2rem auto; height: 2px; background: #72747b; }
+.lab-dots [aria-current="true"] { width: 2.8rem; }
+.lab-dots [aria-current="true"]::after, .lab-dots button:hover::after { background: var(--accent); }
+.lab-info { max-width: 38rem; margin: .75rem auto; padding: 0 1.25rem; text-align: center; }
+.lab-info h2 { margin: .25rem 0; font-size: clamp(1.25rem, 3.5vw, 1.85rem); letter-spacing: -.025em; text-wrap: balance; }
+.lab-summary { margin: .5rem 0; line-height: 1.65; color: var(--muted); text-wrap: pretty; }
+.lab-meta, .lab-help { color: var(--muted); }
+.lab-help, .lab-error { text-align: center; margin: .8rem 0 0; padding: 0 1.25rem; }
+.lab-error a { color: var(--accent); text-decoration: underline; }
+.lab-footer { border-top: 1px solid var(--line); margin-top: 2.75rem; color: var(--muted); }
+.lab-footer a:hover { color: var(--accent); }
+
+@media (max-width: 620px) {
+    .lab-carousel { --card-width: 79vw; --lift: 1.35rem; }
+    .lab-top { align-items: start; }
+    .lab-top nav { justify-content: flex-end; font-size: .76rem; }
+    .lab-arrow { width: 2.15rem; height: 2.15rem; }
+    .lab-play { bottom: .55rem; padding: .35rem .65rem; font-size: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lab-carousel.is-ready .lab-slide { transition: none; }
+}

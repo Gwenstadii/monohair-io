@@ -64,12 +64,18 @@ body .container {
     aspect-ratio: 1;
     touch-action: pan-y;
 }
-.portrait-stage canvas, .portrait-poster, .portrait-frames { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.portrait-stage canvas, .portrait-poster, .portrait-orbit { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.portrait-orbit {
+    object-fit: cover;
+    mask-image: linear-gradient(90deg, transparent, #000 17%, #000 83%, transparent), linear-gradient(0deg, transparent, #000 7%, #000 93%, transparent);
+    mask-composite: intersect;
+}
 .portrait-frames { contain: paint; }
+.project-hero:has(.portrait-orbit:not([hidden])) h1 { position: relative; z-index: 2; pointer-events: none; }
 .portrait-tools { justify-content: center; flex-wrap: wrap; }
 .portrait-tools button { border-radius: 999px; }
-.portrait-stage canvas { cursor: grab; }
-.portrait-stage canvas:active { cursor: grabbing; }
+.portrait-stage canvas, .portrait-orbit { cursor: grab; }
+.portrait-stage canvas:active, .portrait-orbit:active { cursor: grabbing; }
 .portrait-poster { object-fit: cover; }
 .portrait-ready .portrait-poster, .portrait-preview .portrait-poster { visibility: hidden; }
 .portrait-status, .portrait-load { position: absolute; inset: auto auto .75rem .75rem; margin: 0; }

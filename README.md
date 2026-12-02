@@ -10,7 +10,8 @@
 
 - 内容与导航：`contents/config.yml` 和各节的 Markdown。
 - 展示素材：`static/assets/monohair/` 存放经网页优化的 4K MP4（保留原音轨）、渲染及公开假发样例的派生显示模型。不含真人头模、原始 `.hair` 或私有权重。
-- 旋转头模：默认显示 36 帧预渲染的 360° 轻量预览。点击「全量实时 3D」才加载渲染器和完整模型（173,205 根发丝）；返回预览时释放实时渲染资源。可用 `python tools/export-portrait.py <复现仓库路径> static/assets/monohair/portrait.bin.gz` 重新导出。
+- 旋转头模：默认用 30 fps 的离线渲染视频循环旋转，拖动或选视角时按需加载 80 个独立视角。点击「全量实时 3D」才加载渲染器和完整模型（173,205 根发丝）；返回预览时释放实时渲染资源。
+- 步骤演示：`lab.html` 是纯视频子页，保留居中卡片和左右拖动、触屏滑动、方向键切换。仅发布已确认的人台演示，不复制含组员真人扫描的本地成片。
 - 页面样式：`static/css/project.css`。
 - 对比滑杆与视频切换：`static/js/project.js`；对比图沿用交接材料的 `simulated_comparison.png`。
 - 反向规划：`contents/planning.md`。展示研究初稿中的方法、单案例测量和限制；未收录仅限组内使用的真人面部渲染。

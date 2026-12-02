@@ -61,17 +61,24 @@ const planning = rendered[1];
 const portrait = require('node:zlib').gunzipSync(fs.readFileSync(path.join(root, 'static/assets/monohair/portrait.bin.gz')));
 assert.equal(portrait.toString('ascii', 0, 4), 'MHP1');
 assert.equal(portrait.readUInt32LE(4), 173205, 'portrait must keep all usable strands');
-assert.ok(fs.statSync(path.join(root, 'static/assets/monohair/portrait-turntable.webp')).size > 0, 'WebGL-independent 360 preview must be available');
+assert.ok(fs.statSync(path.join(root, 'static/assets/monohair/portrait-scrub.webp')).size > 0, 'WebGL-independent drag preview must be available');
+assert.match(index, /<video class="portrait-orbit" data-src="[^"]+\.mp4"[^>]*preload="none"[^>]*muted[^>]*playsinline[^>]*loop/, 'smooth orbit must use a visible-on-demand muted video');
+const lab = read('lab.html');
+assert.match(index, /href="lab\.html"/, 'home must link directly to the video subpage');
+assert.ok(projectConfig['page-links'].some(link => link.href === 'lab.html'));
+assert.doesNotMatch(lab + read('static/js/lab.js'), /<canvas\b|WebGL|three\.module|127\.0\.0\.1|\/api\//i, 'public lab must not use 3D or depend on the local server');
+assert.equal([...lab.matchAll(/class="lab-slide" href="[^"#]+\.mp4"/g)].length, 3, 'the carousel should contain all three public films');
 assert.doesNotMatch(read('static/js/portrait.js'), /^import\s|portrait\.bin\.gz/m, 'initial portrait must not import WebGL or fetch full geometry');
 assert.match(read('static/js/portrait.js'), /await import\('\.\/portrait-live\.js'\)/, 'live rendering must remain lazy');
 assert.match(planning, /<img[^>]*planning-method\.svg[^>]*alt="[^"]+"/, 'method figure should include a text alternative');
 assert.deepEqual([...planning.matchAll(/<meter[^>]*value="([\d.]+)"/g)].map((match) => match[1]), ['0.452', '0.588', '0.632', '0.758', '0.846', '0.943']);
 assert.match(planning, /0\.919 不是可执行的理发方案/, 'constrained evaluation should distinguish the shortcut score');
 assert.match(planning, /<table>[\s\S]*?0\.789[\s\S]*?0\.810[\s\S]*?0\.846[\s\S]*?0\.919[\s\S]*?<\/table>/, 'Agent results should be grouped by matching dry-trim constraints');
-for (const [, asset] of [index, ...rendered].join('\n').matchAll(/\b(?:src|href|poster)="([^"#:]+)"/g)) {
+for (const [, asset] of [index, lab, ...rendered].join('\n').matchAll(/\b(?:src|href|poster)="([^"#:]+)"/g)) {
   const resolved = new URL(asset, projectBase);
   assert.ok(resolved.href.startsWith(projectBase.href), `${asset} must resolve inside the project site`);
-  assert.ok(fs.statSync(path.join(root, resolved.href.slice(projectBase.href.length))).size > 0, `${asset} should exist`);
+  const stats = fs.statSync(path.join(root, resolved.href.slice(projectBase.href.length)));
+  assert.ok(stats.isDirectory() || stats.size > 0, `${asset} should exist`);
 }
 assert.match(scripts, /function\s+renderSections/, 'sections should be generated from configuration');
 assert.match(scripts, /bg-gradient-primary-to-secondary-light/, 'generated sections should include light background styling');
