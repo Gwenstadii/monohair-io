@@ -65,7 +65,7 @@ body .container {
     touch-action: pan-y;
 }
 .portrait-stage canvas, .portrait-poster, .portrait-frames { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.portrait-frames { background-image: url('../assets/monohair/portrait-turntable.webp'); background-size: 600% 600%; background-repeat: no-repeat; cursor: grab; }
+.portrait-frames { contain: paint; }
 .portrait-tools { justify-content: center; flex-wrap: wrap; }
 .portrait-tools button { border-radius: 999px; }
 .portrait-stage canvas { cursor: grab; }

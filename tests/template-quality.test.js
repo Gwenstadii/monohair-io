@@ -62,6 +62,8 @@ const portrait = require('node:zlib').gunzipSync(fs.readFileSync(path.join(root,
 assert.equal(portrait.toString('ascii', 0, 4), 'MHP1');
 assert.equal(portrait.readUInt32LE(4), 173205, 'portrait must keep all usable strands');
 assert.ok(fs.statSync(path.join(root, 'static/assets/monohair/portrait-turntable.webp')).size > 0, 'WebGL-independent 360 preview must be available');
+assert.doesNotMatch(read('static/js/portrait.js'), /^import\s|portrait\.bin\.gz/m, 'initial portrait must not import WebGL or fetch full geometry');
+assert.match(read('static/js/portrait.js'), /await import\('\.\/portrait-live\.js'\)/, 'live rendering must remain lazy');
 assert.match(planning, /<img[^>]*planning-method\.svg[^>]*alt="[^"]+"/, 'method figure should include a text alternative');
 assert.deepEqual([...planning.matchAll(/<meter[^>]*value="([\d.]+)"/g)].map((match) => match[1]), ['0.452', '0.588', '0.632', '0.758', '0.846', '0.943']);
 assert.match(planning, /0\.919 不是可执行的理发方案/, 'constrained evaluation should distinguish the shortcut score');

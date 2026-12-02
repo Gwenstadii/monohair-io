@@ -86,7 +86,7 @@
                 <figure class="portrait" data-portrait>
                     <div class="portrait-stage">
                         <img class="portrait-poster" src="static/assets/monohair/portrait-still.webp" width="480" height="480" alt="公开假发样例的三维长卷发头模">
-                        <div class="portrait-frames" role="img" aria-label="长卷发头模的 360° 预渲染展示" hidden></div>
+                        <canvas class="portrait-frames" role="img" aria-label="长卷发头模的 360° 预渲染展示" hidden></canvas>
                         <p class="portrait-status" role="status"></p>
                     </div>
                     <div class="portrait-tools" hidden>
@@ -96,7 +96,7 @@
                             <button type="button" data-view="back">背面</button>
                         </div>
                         <button type="button" data-spin aria-pressed="false">自动旋转</button>
-                        <button class="portrait-load" type="button" hidden>加载实时三维</button>
+                        <button class="portrait-load" type="button" aria-pressed="false" hidden>全量实时 3D</button>
                     </div>
                     <figcaption><span>BIG WAVY / 173,205 根发丝</span><span>拖动观察 · 360°</span></figcaption>
                     <noscript><p>启用 JavaScript 后可旋转查看三维头模。</p></noscript>
