@@ -41,7 +41,7 @@ assert.match(scripts, /typesetPromise/, 'MathJax should be invoked with typesetP
 assert.equal(/MathJax\.typeset\(\)/.test(scripts), false, 'MathJax.typeset() should not be called repeatedly per section');
 assert.equal(/const\s+section_names\s*=/.test(scripts), false, 'section list should come from configuration instead of a JS constant');
 assert.equal(/^nav:\s*$/m.test(config), false, 'navigation should be derived from sections instead of a separate nav list');
-assert.deepEqual(projectConfig.sections.map(({ id }) => id), ['film', 'planning', 'demos', 'results']);
+assert.deepEqual(projectConfig.sections.map(({ id }) => id), ['film', 'planning']);
 assert.doesNotMatch(index.replace(/<[^>]*>/g, '') + config, /monohair|项目与来源/i, 'removed project name and source navigation must not reappear');
 assert.equal(/sections:\n(?:\s+-\s+\w+\n?)+$/m.test(config), false, 'sections should not be a plain string list');
 assert.equal(/<ul class="navbar-nav ms-auto me-4 my-3 my-lg-0">\s*<li/s.test(index), false, 'navigation items should be rendered from configuration');
@@ -55,8 +55,8 @@ const rendered = projectConfig.sections.map(({ id, nav, title }) => {
 });
 assert.match(rendered[0], /<video controls playsinline preload="none"[^>]*hair-principles-4k\.mp4/, 'film should not load or autoplay before the viewer plays it');
 assert.ok(fs.statSync(path.join(root, 'static/assets/monohair/hair-principles-4k.mp4')).size < 100 * 1024 ** 2, 'film must fit the GitHub file size limit');
-assert.equal([...rendered[2].matchAll(/<video\b[^>]*\bcontrols\b/g)].length, 2, 'both demos should have playback controls');
-assert.match(rendered[3], /<table>/, 'results should render as a table');
+assert.deepEqual([...rendered[0].matchAll(/hair-principles-4k\.mp4#t=(\d+)"/g)].map(([, seconds]) => Number(seconds)), [10, 26, 80]);
+assert.ok(projectConfig['page-links'].some(link => link.href === '#comparison'));
 const planning = rendered[1];
 const portrait = require('node:zlib').gunzipSync(fs.readFileSync(path.join(root, 'static/assets/monohair/portrait.bin.gz')));
 assert.equal(portrait.toString('ascii', 0, 4), 'MHP1');
@@ -76,8 +76,12 @@ const showcase = index.match(/<section [^>]*id="showcase"[\s\S]*?<\/section>/)[0
 assert.doesNotMatch(showcase + read('static/js/lab.js'), /<canvas\b|WebGL|three\.module|127\.0\.0\.1|\/api\//i, 'public carousel must not use 3D or depend on the local server');
 const films = [...showcase.matchAll(/class="lab-slide" href="static\/assets\/monohair\/([^"]+)\.mp4"/g)];
 assert.deepEqual(films.map(([, film]) => film), [
-  'long-to-short', 'wavy-to-curly', 'swap-agent', 'layered-lob', 'swap-reverse', 'swap-solver', 'whole-head', 'regional',
-], 'the carousel should cover every source case plus both geometry demos');
+  'long-to-short', 'wavy-to-curly', 'swap-agent', 'layered-lob', 'swap-reverse', 'swap-solver',
+], 'the carousel should show only the six workbench cases');
+assert.deepEqual([...showcase.matchAll(/<img src="[^"]+\/([^"/]+-finished\.jpg)"/g)].map(([, poster]) => poster), [
+  'long-to-short-finished.jpg', 'wavy-to-curly-finished.jpg',
+]);
+assert.doesNotMatch(index + config + rendered.join(''), /重建记录|whole-head\.mp4|regional\.mp4/);
 for (const [, film] of films) {
   assert.ok(fs.statSync(path.join(root, 'static/assets/monohair', film + '.mp4')).size < 100 * 1024 ** 2, 'case films must fit the GitHub file size limit');
 }

@@ -5,6 +5,9 @@ page-links:
   - text: 步骤演示
     href: '#showcase'
     after: '#film'
+  - text: 剪前／剪后
+    href: '#comparison'
+    after: '#planning'
 sections:
   - id: film
     nav: 原理短片
@@ -14,11 +17,3 @@ sections:
     nav: 剪烫规划
     eyebrow: 02 / 反向规划
     title: 给定一个发型，怎么剪出来？
-  - id: demos
-    nav: 剪发演示
-    eyebrow: 03 / 剪发放映室
-    title: 同一组发丝，两种剪法。
-  - id: results
-    nav: 复现结果
-    eyebrow: 04 / 重建记录
-    title: 和作者发布的结果有多接近？

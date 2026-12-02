@@ -40,61 +40,19 @@ function initSpecimen(root) {
     slider.parentElement.hidden = false;
 }
 
-function initDemoSwitcher(root) {
-    if (!root) return;
+function initPrinciplesFilm(root) {
+    const video = root?.querySelector('.principles-film video');
+    if (!video) return;
 
-    const figures = [...root.querySelectorAll('figure')];
-    if (figures.length < 2) return;
+    root.querySelector('.principles-chapters')?.addEventListener('click', (event) => {
+        const link = event.target.closest('a');
+        if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || video.error) return;
 
-    const tabs = document.createElement('div');
-    tabs.className = 'demo-tabs';
-    tabs.setAttribute('role', 'tablist');
-    tabs.setAttribute('aria-label', '剪发视频');
-
-    const buttons = figures.map((figure, index) => {
-        const button = document.createElement('button');
-        const order = document.createElement('span');
-        order.textContent = String(index + 1).padStart(2, '0');
-        order.setAttribute('aria-hidden', 'true');
-        button.type = 'button';
-        button.id = `${figure.id}-tab`;
-        button.setAttribute('role', 'tab');
-        button.setAttribute('aria-controls', figure.id);
-        button.append(order, figure.querySelector('figcaption strong').textContent);
-        button.addEventListener('click', () => selectDemo(index));
-        figure.setAttribute('role', 'tabpanel');
-        figure.setAttribute('aria-labelledby', button.id);
-        tabs.append(button);
-        return button;
-    });
-
-    function selectDemo(active) {
-        buttons.forEach((button, index) => {
-            const selected = index === active;
-            button.setAttribute('aria-selected', String(selected));
-            button.tabIndex = selected ? 0 : -1;
-            figures[index].hidden = !selected;
-            if (!selected) figures[index].querySelector('video').pause();
-        });
-    }
-
-    tabs.addEventListener('keydown', (event) => {
-        const current = buttons.indexOf(event.target);
-        if (current < 0) return;
-        let next;
-        switch (event.key) {
-            case 'ArrowLeft': next = (current + buttons.length - 1) % buttons.length; break;
-            case 'ArrowRight': next = (current + 1) % buttons.length; break;
-            case 'Home': next = 0; break;
-            case 'End': next = buttons.length - 1; break;
-            default: return;
-        }
+        const start = Number(new URLSearchParams(link.hash.slice(1)).get('t'));
         event.preventDefault();
-        selectDemo(next);
-        buttons[next].focus();
+        video.currentTime = start;
+        video.scrollIntoView({ block: 'start' });
+        video.focus({ preventScroll: true });
+        video.play().catch(() => {});
     });
-
-    root.prepend(tabs);
-    root.classList.add('has-switcher');
-    selectDemo(0);
 }

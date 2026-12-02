@@ -357,10 +357,10 @@ window.addEventListener('DOMContentLoaded', event => {
             return Promise.all(getConfiguredSections(yml).map(loadMarkdownSection));
         })
         .then(() => {
-            const demos = document.getElementById('demos');
+            const planning = document.getElementById('planning');
             const comparison = document.getElementById('comparison');
-            if (demos && comparison) demos.before(comparison);
-            initDemoSwitcher(document.querySelector('.project-demos'));
+            if (planning && comparison) planning.after(comparison);
+            initPrinciplesFilm(document.getElementById('film'));
             activateScrollSpy();
             document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
         })
