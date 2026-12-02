@@ -76,7 +76,7 @@ body .container {
 .portrait-tools button { border-radius: 999px; }
 .portrait-stage canvas, .portrait-orbit { cursor: grab; }
 .portrait-stage canvas:active, .portrait-orbit:active { cursor: grabbing; }
-.portrait-poster { object-fit: cover; }
+.portrait-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .portrait-ready .portrait-poster, .portrait-preview .portrait-poster { visibility: hidden; }
 .portrait-status, .portrait-load { position: absolute; inset: auto auto .75rem .75rem; margin: 0; }
 .portrait-load { position: static; }

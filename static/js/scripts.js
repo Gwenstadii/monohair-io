@@ -90,10 +90,10 @@ function getNavigationItems(yml) {
     const sections = normalizeSections(yml.sections);
     const pages = Array.isArray(yml['page-links']) ? yml['page-links'] : [];
     if (sections.length > 0) {
-        return sections.map((section) => ({
-            text: section.nav,
-            href: section.href,
-        })).concat(pages);
+        return sections.flatMap((section) => [
+            { text: section.nav, href: section.href },
+            ...pages.filter((page) => page?.after === section.href),
+        ]).concat(pages.filter((page) => !sections.some((section) => section.href === page?.after)));
     }
 
     return (Array.isArray(yml.nav) ? yml.nav : []).concat(pages);
@@ -348,6 +348,9 @@ window.addEventListener('DOMContentLoaded', event => {
 
             renderNavigation(getNavigationItems(yml));
             renderSections(sections);
+            const film = document.getElementById('film');
+            const showcase = document.getElementById('showcase');
+            if (film && showcase) film.append(showcase);
             initBackgroundSlideshow(yml);
             bindResponsiveNavbar();
 

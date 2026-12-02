@@ -17,6 +17,7 @@
     <!-- Core theme CSS (includes Bootstrap)-->
     <link type="text/css" href="static/css/main.css" rel="stylesheet" />
     <link href="static/css/project.css" rel="stylesheet" />
+    <link href="static/css/lab.css" rel="stylesheet" />
 
     <!-- Bootstrap core JS-->
     <script type="text/javascript" src="static/js/bootstrap.bundle.min.js"></script>
@@ -28,6 +29,7 @@
     <script type="text/javascript" src="static/js/scripts.js"></script>
     <script type="text/javascript" src="static/js/js-yaml.min.js"></script>
     <script defer src="static/js/project.js"></script>
+    <script defer src="static/js/lab.js"></script>
     <script type="module" src="static/js/portrait.js"></script>
 
 </head>
@@ -81,13 +83,16 @@
                     <div class="project-actions">
                         <a class="project-primary" href="#film"><span aria-hidden="true">▶</span> 观看原理短片</a>
                         <a class="project-secondary" href="#planning">看剪烫如何规划 <span aria-hidden="true">↓</span></a>
-                        <a class="project-secondary" href="lab.html">步骤演示 <span aria-hidden="true">↗</span></a>
+                        <a class="project-secondary" href="#showcase">步骤演示 <span aria-hidden="true">↓</span></a>
                     </div>
                 </div>
                 <figure class="portrait" data-portrait>
                     <div class="portrait-stage">
-                        <img class="portrait-poster" src="static/assets/monohair/portrait-smooth-still.webp" width="640" height="640" alt="公开假发样例的三维长卷发头模">
-                        <video class="portrait-orbit" data-src="static/assets/monohair/portrait-orbit.mp4" width="640" height="640" preload="none" muted playsinline loop aria-hidden="true" hidden></video>
+                        <picture class="portrait-poster">
+                            <source media="(min-width: 760px)" srcset="static/assets/monohair/portrait-still-hd.webp">
+                            <img src="static/assets/monohair/portrait-smooth-still.webp" width="640" height="640" alt="公开假发样例的三维长卷发头模">
+                        </picture>
+                        <video class="portrait-orbit" data-src="static/assets/monohair/portrait-orbit.mp4" data-src-hd="static/assets/monohair/portrait-orbit-hd.mp4" width="1200" height="1200" preload="none" muted playsinline loop aria-hidden="true" hidden></video>
                         <canvas class="portrait-frames" role="img" aria-label="长卷发头模的 360° 预渲染展示" hidden></canvas>
                         <p class="portrait-status" role="status"></p>
                     </div>
@@ -114,6 +119,67 @@
 
     <noscript><p class="container px-5 py-4">启用 JavaScript 后可观看原理短片、旋转头模及查看实验内容。</p></noscript>
     <main id="sections" tabindex="-1"></main>
+
+    <section class="process-showcase" id="showcase" aria-labelledby="showcase-heading">
+        <div class="container px-5 lab-lead">
+            <h3 id="showcase-heading">步骤演示</h3>
+            <p>从剪短、烫卷到发型互换，逐步查看八支视频。五个案例用通用人台重渲染，保留原有操作顺序。</p>
+        </div>
+
+        <div class="lab-carousel" role="group" aria-label="发型改造视频" aria-roledescription="轮播" aria-describedby="lab-help" tabindex="0">
+            <div class="lab-viewport">
+                <div class="lab-deck">
+                    <a class="lab-slide" href="static/assets/monohair/long-to-short.mp4" aria-label="播放长发剪短" data-title="长发剪短" data-summary="修剪外轮廓，分区提拉建立层次，再吹整和干剪微调。" data-meta="几何规划器 · 人台重渲染">
+                        <img src="static/assets/monohair/long-to-short-poster.jpg" width="960" height="540" alt="" loading="lazy" decoding="async" draggable="false">
+                        <span class="lab-play"><span aria-hidden="true">▶</span> 播放视频</span>
+                    </a>
+                    <a class="lab-slide" href="static/assets/monohair/wavy-to-curly.mp4" aria-label="播放长卷发变短卷发" data-title="长卷发 → 短卷发" data-summary="提拉并剪短发束，再上杠、定型和干剪，观察长度、卷度和轮廓的变化。" data-meta="剪发与烫发 · 人台重渲染">
+                        <img src="static/assets/monohair/wavy-to-curly-poster.jpg" width="960" height="540" alt="" loading="lazy" decoding="async" draggable="false">
+                        <span class="lab-play"><span aria-hidden="true">▶</span> 播放视频</span>
+                    </a>
+                    <a class="lab-slide" href="static/assets/monohair/swap-agent.mp4" aria-label="播放发型互换 A 到 B，Agent 规划" data-title="发型互换 A → B · Agent" data-summary="查看 Agent 为同一目标发型安排的剪烫步骤，可与后面的几何规划器方案对照。" data-meta="Agent 规划 · 人台重渲染">
+                        <img src="static/assets/monohair/swap-agent-poster.jpg" width="960" height="540" alt="" loading="lazy" decoding="async" draggable="false">
+                        <span class="lab-play"><span aria-hidden="true">▶</span> 播放视频</span>
+                    </a>
+                    <a class="lab-slide" href="static/assets/monohair/layered-lob.mp4" aria-label="播放大波浪剪成分层 Lob" data-title="大波浪剪成分层 Lob" data-summary="用六步沙龙剪法依次确定外轮廓、建立内层层次，再做脸侧修饰和点剪。" data-meta="六步方案 · 01:36">
+                        <img src="static/assets/monohair/layered-lob-poster.jpg" width="640" height="360" alt="" loading="lazy" decoding="async" draggable="false">
+                        <span class="lab-play"><span aria-hidden="true">▶</span> 播放视频</span>
+                    </a>
+                    <a class="lab-slide" href="static/assets/monohair/swap-reverse.mp4" aria-label="播放发型互换 B 到 A，几何规划器" data-title="发型互换 B → A · 几何规划器" data-summary="交换起始发型和目标发型，观察几何规划器如何处理反向改造。" data-meta="几何规划器 · 人台重渲染">
+                        <img src="static/assets/monohair/swap-reverse-poster.jpg" width="960" height="540" alt="" loading="lazy" decoding="async" draggable="false">
+                        <span class="lab-play"><span aria-hidden="true">▶</span> 播放视频</span>
+                    </a>
+                    <a class="lab-slide" href="static/assets/monohair/swap-solver.mp4" aria-label="播放发型互换 A 到 B，几何规划器" data-title="发型互换 A → B · 几何规划器" data-summary="同样从发型 A 改造成发型 B，回看几何规划器为这个目标安排的操作。" data-meta="几何规划器 · 人台重渲染">
+                        <img src="static/assets/monohair/swap-solver-poster.jpg" width="960" height="540" alt="" loading="lazy" decoding="async" draggable="false">
+                        <span class="lab-play"><span aria-hidden="true">▶</span> 播放视频</span>
+                    </a>
+                    <a class="lab-slide" href="static/assets/monohair/whole-head.mp4" aria-label="播放全头柔和剪发" data-title="全头柔和剪发" data-summary="沿头部逐束剪短，保留前长后短的轮廓，观察剪落发尾和最终外形。" data-meta="全头剪发 · 00:12">
+                        <img src="static/assets/monohair/whole-head-poster.png" width="1488" height="824" alt="" loading="lazy" decoding="async" draggable="false">
+                        <span class="lab-play"><span aria-hidden="true">▶</span> 播放视频</span>
+                    </a>
+                    <a class="lab-slide" href="static/assets/monohair/regional.mp4" aria-label="播放后区定向剪发" data-title="后区定向剪发" data-summary="只剪后区，颜色区分待剪与保留的发丝。" data-meta="分区剪发 · 00:12">
+                        <img src="static/assets/monohair/regional-poster.png" width="1488" height="824" alt="" loading="lazy" decoding="async" draggable="false">
+                        <span class="lab-play"><span aria-hidden="true">▶</span> 播放视频</span>
+                    </a>
+                </div>
+                <div class="lab-player" hidden>
+                    <video controls playsinline preload="none" aria-label="发型改造视频"></video>
+                    <button class="lab-close" type="button" aria-label="关闭视频" title="关闭视频">×</button>
+                </div>
+            </div>
+            <button class="lab-arrow lab-prev" type="button" aria-label="上一条视频" hidden><span aria-hidden="true">‹</span></button>
+            <button class="lab-arrow lab-next" type="button" aria-label="下一条视频" hidden><span aria-hidden="true">›</span></button>
+            <div class="lab-dots" role="group" aria-label="选择视频" hidden></div>
+            <div class="lab-info" aria-live="polite" aria-atomic="true" hidden>
+                <p class="lab-count"></p>
+                <h4></h4>
+                <p class="lab-summary"></p>
+                <p class="lab-meta"></p>
+            </div>
+            <p class="lab-error" role="status" hidden>视频暂时无法播放。<a>单独打开视频</a></p>
+            <p class="lab-help" id="lab-help">左右拖动或使用方向键切换，点中央画面播放视频。</p>
+        </div>
+    </section>
 
     <section class="project-comparison" id="comparison" aria-labelledby="comparison-heading">
         <div class="container comparison-layout">

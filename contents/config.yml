@@ -3,7 +3,8 @@ page-top-title: HAIR LAB
 copyright-text: HAIR LAB / 三维发型实验室
 page-links:
   - text: 步骤演示
-    href: lab.html
+    href: '#showcase'
+    after: '#film'
 sections:
   - id: film
     nav: 原理短片

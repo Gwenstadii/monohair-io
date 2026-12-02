@@ -64,10 +64,23 @@ assert.equal(portrait.readUInt32LE(4), 173205, 'portrait must keep all usable st
 assert.ok(fs.statSync(path.join(root, 'static/assets/monohair/portrait-scrub.webp')).size > 0, 'WebGL-independent drag preview must be available');
 assert.match(index, /<video class="portrait-orbit" data-src="[^"]+\.mp4"[^>]*preload="none"[^>]*muted[^>]*playsinline[^>]*loop/, 'smooth orbit must use a visible-on-demand muted video');
 const lab = read('lab.html');
-assert.match(index, /href="lab\.html"/, 'home must link directly to the video subpage');
-assert.ok(projectConfig['page-links'].some(link => link.href === 'lab.html'));
-assert.doesNotMatch(lab + read('static/js/lab.js'), /<canvas\b|WebGL|three\.module|127\.0\.0\.1|\/api\//i, 'public lab must not use 3D or depend on the local server');
-assert.equal([...lab.matchAll(/class="lab-slide" href="[^"#]+\.mp4"/g)].length, 3, 'the carousel should contain all three public films');
+assert.match(index, /data-src-hd="static\/assets\/monohair\/portrait-orbit-hd\.mp4"/);
+for (const file of ['portrait-orbit-hd.mp4', 'portrait-still-hd.webp', 'portrait-scrub-hd.webp']) {
+  assert.ok(fs.statSync(path.join(root, 'static/assets/monohair', file)).size > 0, 'high-resolution portrait assets should exist');
+}
+assert.match(index, /href="#showcase"/, 'home must link to its video carousel');
+assert.ok(projectConfig['page-links'].some(link => link.href === '#showcase'));
+assert.match(scripts, /film\.append\(showcase\)/, 'carousel belongs beneath the principles video');
+assert.match(lab, /http-equiv="refresh" content="0; url=\.\/#showcase"/, 'old links should jump to the home carousel');
+const showcase = index.match(/<section [^>]*id="showcase"[\s\S]*?<\/section>/)[0];
+assert.doesNotMatch(showcase + read('static/js/lab.js'), /<canvas\b|WebGL|three\.module|127\.0\.0\.1|\/api\//i, 'public carousel must not use 3D or depend on the local server');
+const films = [...showcase.matchAll(/class="lab-slide" href="static\/assets\/monohair\/([^"]+)\.mp4"/g)];
+assert.deepEqual(films.map(([, film]) => film), [
+  'long-to-short', 'wavy-to-curly', 'swap-agent', 'layered-lob', 'swap-reverse', 'swap-solver', 'whole-head', 'regional',
+], 'the carousel should cover every source case plus both geometry demos');
+for (const [, film] of films) {
+  assert.ok(fs.statSync(path.join(root, 'static/assets/monohair', film + '.mp4')).size < 100 * 1024 ** 2, 'case films must fit the GitHub file size limit');
+}
 assert.doesNotMatch(read('static/js/portrait.js'), /^import\s|portrait\.bin\.gz/m, 'initial portrait must not import WebGL or fetch full geometry');
 assert.match(read('static/js/portrait.js'), /await import\('\.\/portrait-live\.js'\)/, 'live rendering must remain lazy');
 assert.match(planning, /<img[^>]*planning-method\.svg[^>]*alt="[^"]+"/, 'method figure should include a text alternative');

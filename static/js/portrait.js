@@ -3,6 +3,7 @@ const views = { front: 0, side: 9, back: 18 };
 const atlasColumns = 10;
 const atlasRows = 8;
 const atlas = new URL('../assets/monohair/portrait-scrub.webp', import.meta.url);
+const atlasHD = new URL('../assets/monohair/portrait-scrub-hd.webp', import.meta.url);
 const wrap = value => (value % turn + turn) % turn;
 
 function setupPortrait(root) {
@@ -15,6 +16,7 @@ function setupPortrait(root) {
     const frames = root.querySelector('.portrait-frames');
     const context = frames.getContext('2d', { alpha: true });
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const useHighResolution = matchMedia('(min-width: 760px)').matches && !navigator.connection?.saveData;
     const preview = new Image();
     let live;
     let mode = reduceMotion.matches || navigator.connection?.saveData ? 'still' : 'orbit';
@@ -63,7 +65,7 @@ function setupPortrait(root) {
         if (atlasRequested || !context) return;
         atlasRequested = true;
         preview.fetchPriority = 'low';
-        preview.src = atlas;
+        preview.src = useHighResolution ? atlasHD : atlas;
     }
 
     function showSpin(value) {
@@ -76,7 +78,7 @@ function setupPortrait(root) {
             if (!orbit.paused) orbit.pause();
             return;
         }
-        if (!orbit.hasAttribute('src')) orbit.src = orbit.dataset.src;
+        if (!orbit.hasAttribute('src')) orbit.src = useHighResolution ? orbit.dataset.srcHd : orbit.dataset.src;
         orbit.play().catch(error => {
             if (error.name === 'NotAllowedError' && mode === 'orbit') {
                 rotating = false;
@@ -128,6 +130,11 @@ function setupPortrait(root) {
     orbit.addEventListener('loadedmetadata', seekToAngle);
     orbit.addEventListener('playing', showPlayingOrbit);
     orbit.addEventListener('error', () => {
+        if (orbit.getAttribute('src') === orbit.dataset.srcHd) {
+            orbit.src = orbit.dataset.src;
+            syncPlayback();
+            return;
+        }
         videoFailed = true;
         videoReady = false;
         if (!live && mode === 'orbit') {

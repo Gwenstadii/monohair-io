@@ -40,6 +40,7 @@
             card.style.transform = `translateX(-50%) translateX(${left}%) scale(${scale}) rotateY(${tilt}deg)`;
             card.style.opacity = Math.max(0, 1 - distance * .35);
             card.style.zIndex = String(10 - Math.round(distance * 2));
+            card.style.visibility = distance >= 3 ? 'hidden' : '';
         });
     }
 
@@ -55,7 +56,7 @@
         prev.disabled = active === 0;
         next.disabled = active === cards.length - 1;
         info.querySelector('.lab-count').textContent = `${pad(active + 1)} / ${pad(cards.length)}`;
-        info.querySelector('h2').textContent = card.dataset.title;
+        info.querySelector('h4').textContent = card.dataset.title;
         info.querySelector('.lab-summary').textContent = card.dataset.summary;
         info.querySelector('.lab-meta').textContent = card.dataset.meta;
         place();
