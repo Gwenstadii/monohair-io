@@ -38,7 +38,7 @@ async function readPortrait() {
     return { points, offsets, head: new Float32Array(tail, 0, headVertices * 3), faces: new Uint32Array(tail, headVertices * 12, indices) };
 }
 
-export async function openPortrait(stage, { onSpin, onLost, onPhase }) {
+export async function openPortrait(stage, { onSpin, onLost, onPhase, onInteract }) {
     onPhase('webgl');
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
@@ -169,7 +169,10 @@ export async function openPortrait(stage, { onSpin, onLost, onPhase }) {
         dirty = true;
         schedule();
     });
-    controls.addEventListener('start', () => setSpin(false));
+    controls.addEventListener('start', () => {
+        setSpin(false);
+        onInteract?.();
+    });
     canvas.addEventListener('webglcontextlost', lost);
     document.addEventListener('visibilitychange', schedule);
     resize.observe(stage);

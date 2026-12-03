@@ -1,3 +1,18 @@
+function initSectionTransitions(root) {
+    if (!root || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const observer = new IntersectionObserver(entries => {
+        for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+            target.classList.add('section-intro-entered');
+            target.closest('.section-transition')?.classList.add('section-entered');
+            observer.unobserve(target);
+        }
+    }, { rootMargin: '0px 0px -10% 0px' });
+
+    root.querySelectorAll('[data-section-intro]').forEach(intro => observer.observe(intro));
+}
+
 function initSpecimen(root) {
     if (!root) return;
 

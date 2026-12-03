@@ -120,11 +120,11 @@
     <noscript><p class="container px-5 py-4">启用 JavaScript 后可观看原理短片、旋转头模及查看实验内容。</p></noscript>
     <main id="sections" tabindex="-1"></main>
 
-    <section class="process-showcase" id="showcase" aria-labelledby="showcase-heading">
-        <div class="container px-5 lab-lead">
+    <section class="process-showcase section-transition" id="showcase" aria-labelledby="showcase-heading">
+        <header class="container px-5 lab-lead" data-section-intro>
             <h3 id="showcase-heading">步骤演示</h3>
             <p>从剪短、烫卷到发型互换，逐步查看六支视频。五个案例用通用人台重渲染，保留原有操作顺序。</p>
-        </div>
+        </header>
 
         <div class="lab-carousel" role="group" aria-label="发型改造视频" aria-roledescription="轮播" aria-describedby="lab-help" tabindex="0">
             <div class="lab-viewport">
@@ -173,9 +173,9 @@
         </div>
     </section>
 
-    <section class="project-comparison" id="comparison" aria-labelledby="comparison-heading">
+    <section class="project-comparison section-transition" id="comparison" aria-labelledby="comparison-heading">
         <div class="container comparison-layout">
-            <header class="comparison-heading">
+            <header class="comparison-heading" data-section-intro>
                 <div>
                     <p class="project-eyebrow">剪前／剪后</p>
                     <h2 id="comparison-heading">剪掉哪些发丝？</h2>
@@ -213,9 +213,9 @@
         </div>
     </section>
 
-    <section class="project-outro" id="outro" aria-labelledby="outro-heading">
+    <section class="project-outro section-transition" id="outro" aria-labelledby="outro-heading">
         <div class="container outro-layout">
-            <div class="outro-copy">
+            <div class="outro-copy" data-section-intro>
                 <h2 id="outro-heading">从一根发丝，<br>到一个发型。</h2>
                 <p>从影像读出方向，再把方向连成三维发丝。有了这些曲线，就能比较剪发、烫发和定型如何改变同一组发丝的形状。</p>
                 <nav class="outro-links" aria-label="回看实验内容">
@@ -232,7 +232,7 @@
         <div class="container footer-content">
             <div id="copyright-text">HAIR LAB / 三维发型实验室</div>
             <div class="footer-links">
-                <a href="#page-top">回到顶部 ↑</a>
+                <a href="#page-top">回到顶部 <span aria-hidden="true">↑</span></a>
             </div>
         </div>
     </footer>

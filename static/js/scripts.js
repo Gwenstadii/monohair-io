@@ -140,9 +140,11 @@ function renderSections(sections) {
         const body = document.createElement('div');
 
         sectionElement.id = section.id;
-        sectionElement.className = [
+        sectionElement.classList.add(
+            'section-transition',
             index % 2 === 0 ? 'bg-gradient-primary-to-secondary-light' : 'bg-gradient-primary-to-secondary-gray',
-        ].join(' ');
+        );
+        header.setAttribute('data-section-intro', '');
 
         container.className = 'container px-5';
 
@@ -361,7 +363,8 @@ window.addEventListener('DOMContentLoaded', event => {
             document.getElementById('sections')?.append(...finalSections);
             initPrinciplesFilm(document.getElementById('film'));
             activateScrollSpy();
-            document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+            document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+            initSectionTransitions(document.getElementById('sections'));
         })
         .then(() => typesetMath())
         .catch(error => console.log(error))

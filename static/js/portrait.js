@@ -11,6 +11,7 @@ function setupPortrait(root) {
     const status = root.querySelector('.portrait-status');
     const load = root.querySelector('.portrait-load');
     const tools = root.querySelector('.portrait-tools');
+    const viewButtons = tools.querySelectorAll('[data-view]');
     const spin = root.querySelector('[data-spin]');
     const orbit = root.querySelector('.portrait-orbit');
     const frames = root.querySelector('.portrait-frames');
@@ -68,7 +69,15 @@ function setupPortrait(root) {
         preview.src = useHighResolution ? atlasHD : atlas;
     }
 
+    function selectView(current) {
+        for (const button of viewButtons) {
+            if (button === current) button.setAttribute('aria-current', 'true');
+            else button.removeAttribute('aria-current');
+        }
+    }
+
     function showSpin(value) {
+        if (value) selectView();
         spin.setAttribute('aria-pressed', String(value));
         spin.textContent = value ? '暂停旋转' : '自动旋转';
     }
@@ -105,6 +114,7 @@ function setupPortrait(root) {
     function resetLive(message = '') {
         live?.dispose();
         live = null;
+        selectView();
         root.classList.remove('portrait-ready');
         load.textContent = '全量实时 3D';
         load.disabled = false;
@@ -148,6 +158,7 @@ function setupPortrait(root) {
     };
     preview.onerror = () => {
         atlasRequested = false;
+        selectView();
         if (!live && mode === 'scrub') status.textContent = '手动视角暂时不可用，可尝试全量实时 3D。';
     };
 
@@ -161,6 +172,7 @@ function setupPortrait(root) {
         if (!pointer.moving) {
             if (Math.abs(dx) < 4 || Math.abs(dx) < Math.abs(event.clientY - pointer.y)) return;
             pointer.moving = true;
+            selectView();
             stage.setPointerCapture(event.pointerId);
         }
         scrubTo(pointer.angle + dx / 9);
@@ -168,10 +180,11 @@ function setupPortrait(root) {
     for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
         stage.addEventListener(event, () => { pointer = null; });
     }
-    root.querySelectorAll('.portrait-views button').forEach(button => button.addEventListener('click', () => {
+    viewButtons.forEach(button => button.addEventListener('click', () => {
         const view = views[button.dataset.view];
-        if (live) return live.view(view);
-        scrubTo(view);
+        if (live) live.view(view);
+        else scrubTo(view);
+        selectView(button);
     }));
     spin.addEventListener('click', () => {
         if (live) return live.setSpin(spin.getAttribute('aria-pressed') !== 'true');
@@ -228,8 +241,10 @@ function setupPortrait(root) {
             live = await openPortrait(stage, {
                 onPhase: value => { phase = value; },
                 onSpin: showSpin,
+                onInteract: () => selectView(),
                 onLost: () => resetLive('实时渲染中断，已切回轻量预览。')
             });
+            selectView();
             root.classList.add('portrait-ready');
             showSurface();
             live.view(angle);
