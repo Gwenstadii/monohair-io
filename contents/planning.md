@@ -7,22 +7,53 @@
 
 ### 从目标反推操作
 
-<div class="planning-spread">
-<figure class="planning-method">
-<img src="static/assets/monohair/planning-method.svg" width="600" height="420" loading="lazy" alt="对齐目标后提取卷度、发流和占据体积，分别反推卷杠、定型路径和参考长度，再由几何求解器拟合剪法并预测结果。">
-<figcaption>方法示意 · 根据稿件图 2 重绘</figcaption>
+<figure class="planning-flow" aria-label="从目标发型反推剪烫方案的流程">
+<div class="planning-intake">
+<div class="planning-model">
+<img src="static/assets/monohair/portrait-smooth-still.webp" width="640" height="640" loading="lazy" decoding="async" alt="">
+<div><span>当前发型</span><strong>波浪长发</strong></div>
+</div>
+<div class="planning-model">
+<img src="static/assets/monohair/portrait-curly-still-sd.webp" width="640" height="640" loading="lazy" decoding="async" alt="">
+<div><span>目标发型</span><strong>短卷发</strong></div>
+</div>
+<div class="planning-align">
+<strong><span aria-hidden="true">↔</span> 对齐头部</strong>
+<p>把两个发型放到同一头部坐标下，再读取目标的三项特征。</p>
+</div>
+</div>
+<div class="planning-connector" aria-hidden="true"><span></span><span></span><span></span></div>
+<ul class="planning-branches" aria-label="由目标特征决定的三类操作参数">
+<li>
+<img class="planning-illustration" src="static/assets/monohair/planning-curl.webp" width="640" height="288" loading="lazy" decoding="async" alt="螺旋曲线表示发丝的卷曲形状">
+<div class="planning-branch-copy">
+<h4>卷度 <span aria-hidden="true">→</span> 卷杠规格</h4>
+<p>按各区的目标卷度选择卷杠。</p>
+</div>
+</li>
+<li>
+<img class="planning-illustration" src="static/assets/monohair/planning-flow-field.webp" width="640" height="288" loading="lazy" decoding="async" alt="一根发丝沿目标方向场延伸">
+<div class="planning-branch-copy">
+<h4>发流 <span aria-hidden="true">→</span> 定型路径</h4>
+<p>沿目标发流调整发丝走向。</p>
+</div>
+</li>
+<li>
+<img class="planning-illustration" src="static/assets/monohair/planning-volume.webp" width="640" height="288" loading="lazy" decoding="async" alt="发丝穿出目标发型的体积边界">
+<div class="planning-branch-copy">
+<h4>占据体积 <span aria-hidden="true">→</span> 参考剪长</h4>
+<p>估算发丝离开目标体积的位置，再补偿烫卷后的回缩。</p>
+</div>
+</li>
+</ul>
+<div class="planning-connector planning-connector-merge" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="planning-output">
+<div><h4>拟合剪法</h4><p>把逐根参考长度拟合成少数常规剪法。剪短不可逆，求解器对剪过头施加更大惩罚。</p></div>
+<span class="planning-output-arrow" aria-hidden="true">→</span>
+<div><h4>预测并对照目标</h4><p>模拟剪发、烫发、定型和干剪，再将预测轮廓与目标比较。</p></div>
+</div>
+<figcaption><span>图解取自原理短片</span><a href="#planning-iou">看各方案的轮廓表现 <span aria-hidden="true">↓</span></a></figcaption>
 </figure>
-
-<div class="planning-explainer">
-<p>先把目标重建对齐到当前头部，不需要逐根匹配发丝。然后从目标读取三个量：</p>
-<dl>
-<div><dt>卷度</dt><dd>决定各区选用的卷杠规格。</dd></div>
-<div><dt>发流</dt><dd>决定定型后发丝朝哪里走。</dd></div>
-<div><dt>占据体积</dt><dd>以发丝走出目标体积的位置估算保留长度，再补偿烫卷造成的回缩。</dd></div>
-</dl>
-<p>求解器再把逐根长度拟合成少数剪法；剪短不可逆，因此对剪过头施加更大惩罚。</p>
-</div>
-</div>
 
 <ol class="planning-steps" aria-label="完整方案的四类操作">
 <li><span>01</span><strong>剪出大形</strong><small>8 步常规剪法</small></li>
@@ -35,16 +66,23 @@
 
 同一组目标剪长和卷杠参数，只剪加烫得到 **0.632**，完整方案达到 **0.846**。完整方案还包含顺发流定型和干剪，不能把这段差距全部归因于定型。
 
-<figure class="planning-chart">
-<figcaption>三视图轮廓 IoU · 根据稿件图 4 重绘</figcaption>
-<ul aria-label="各方案的轮廓交并比，范围 0 到 1">
-<li><span>原发型</span><meter min="0" max="1" value="0.452" aria-label="原发型 IoU">0.452</meter><b>0.452</b></li>
-<li><span>只剪</span><meter min="0" max="1" value="0.588" aria-label="只剪 IoU">0.588</meter><b>0.588</b></li>
-<li><span>剪 + 烫</span><meter min="0" max="1" value="0.632" aria-label="剪加烫 IoU">0.632</meter><b>0.632</b></li>
-<li><span>早期方案</span><meter min="0" max="1" value="0.758" aria-label="无定型的早期方案 IoU">0.758</meter><b>0.758</b></li>
-<li class="planning-full"><span>完整方案</span><meter min="0" max="1" value="0.846" aria-label="完整方案 IoU">0.846</meter><b>0.846</b></li>
-<li class="planning-upper"><span>复制目标上限</span><meter min="0" max="1" value="0.943" aria-label="逐根复制目标的参考上限 IoU">0.943</meter><b>0.943</b></li>
+<figure class="planning-chart" id="planning-iou" aria-labelledby="planning-iou-title">
+<figcaption class="planning-chart-head">
+<div><h4 id="planning-iou-title">三视图轮廓 IoU</h4><p>正面 · 侧面 · 顶面</p></div>
+<div class="planning-delta"><strong>+0.214</strong><span>完整方案相对剪 + 烫</span></div>
+</figcaption>
+<div class="planning-axis" aria-hidden="true">
+<span>方案</span><div class="planning-ticks"><span>0</span><span>0.25</span><span>0.50</span><span>0.75</span><span>1.00</span></div><span>分数</span>
+</div>
+<ul class="planning-bars" aria-label="各方案的轮廓交并比，范围 0 到 1">
+<li><span class="planning-bar-label">原发型</span><div class="planning-bar-track"><meter min="0" max="1" value="0.452" aria-hidden="true">0.452</meter></div><data value="0.452">0.452</data></li>
+<li><span class="planning-bar-label">只剪</span><div class="planning-bar-track"><meter min="0" max="1" value="0.588" aria-hidden="true">0.588</meter></div><data value="0.588">0.588</data></li>
+<li><span class="planning-bar-label">剪 + 烫</span><div class="planning-bar-track"><meter min="0" max="1" value="0.632" aria-hidden="true">0.632</meter></div><data value="0.632">0.632</data></li>
+<li><span class="planning-bar-label">早期方案<small>无定型</small></span><div class="planning-bar-track"><meter min="0" max="1" value="0.758" aria-hidden="true">0.758</meter></div><data value="0.758">0.758</data></li>
+<li class="planning-full"><span class="planning-bar-label">完整方案</span><div class="planning-bar-track"><meter min="0" max="1" value="0.846" aria-hidden="true">0.846</meter></div><data value="0.846">0.846</data></li>
+<li class="planning-upper"><span class="planning-bar-label">复制目标<small>参考上限</small></span><div class="planning-bar-track"><meter min="0" max="1" value="0.943" aria-hidden="true">0.943</meter></div><data value="0.943">0.943</data></li>
 </ul>
+<p class="planning-chart-note">斜纹条表示逐根复制目标发丝的几何参考上限。</p>
 </figure>
 
 ### Agent 会找方案，也会找捷径

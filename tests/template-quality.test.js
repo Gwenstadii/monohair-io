@@ -111,7 +111,9 @@ for (const [, film] of films) {
 }
 assert.doesNotMatch(read('static/js/portrait.js'), /^import\s|portrait\.bin\.gz/m, 'initial portrait must not import WebGL or fetch full geometry');
 assert.match(read('static/js/portrait.js'), /await import\('\.\/portrait-live\.js'\)/, 'live rendering must remain lazy');
-assert.match(planning, /<img[^>]*planning-method\.svg[^>]*alt="[^"]+"/, 'method figure should include a text alternative');
+assert.match(planning, /<figure class="planning-flow" aria-label="[^"]+"/, 'method figure should have a descriptive name');
+assert.equal([...planning.matchAll(/<img class="planning-illustration"[^>]*alt="[^"]+"/g)].length, 3, 'each planning branch should explain its image');
+assert.match(planning, /id="planning-iou" aria-labelledby="planning-iou-title"/, 'the comparison chart should have a title and a link target');
 assert.deepEqual([...planning.matchAll(/<meter[^>]*value="([\d.]+)"/g)].map((match) => match[1]), ['0.452', '0.588', '0.632', '0.758', '0.846', '0.943']);
 assert.match(planning, /0\.919 不是可执行的理发方案/, 'constrained evaluation should distinguish the shortcut score');
 assert.match(planning, /<table>[\s\S]*?0\.789[\s\S]*?0\.810[\s\S]*?0\.846[\s\S]*?0\.919[\s\S]*?<\/table>/, 'Agent results should be grouped by matching dry-trim constraints');
