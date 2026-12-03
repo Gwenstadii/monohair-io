@@ -70,14 +70,26 @@ assert.ok(fs.statSync(path.join(root, 'static/assets/monohair/hair-principles-4k
 assert.deepEqual([...rendered[0].matchAll(/hair-principles-4k\.mp4#t=(\d+)"/g)].map(([, seconds]) => Number(seconds)), [10, 26, 80]);
 assert.ok(projectConfig['page-links'].some(link => link.href === '#comparison'));
 const planning = rendered[1];
-const portrait = require('node:zlib').gunzipSync(fs.readFileSync(path.join(root, 'static/assets/monohair/portrait.bin.gz')));
-assert.equal(portrait.toString('ascii', 0, 4), 'MHP1');
-assert.equal(portrait.readUInt32LE(4), 173205, 'portrait must keep all usable strands');
-assert.ok(fs.statSync(path.join(root, 'static/assets/monohair/portrait-scrub.webp')).size > 0, 'WebGL-independent drag preview must be available');
-assert.match(index, /<video class="portrait-orbit" data-src="[^"]+\.mp4"[^>]*preload="none"[^>]*muted[^>]*playsinline[^>]*loop/, 'smooth orbit must use a visible-on-demand muted video');
+const gallery = index.match(/<figure class="portrait"[\s\S]*?<\/figure>/)[0];
+const portraits = [...gallery.matchAll(/<div class="portrait-card" data-portrait-model="([^"]+)"([^>]*)>/g)];
+assert.deepEqual(portraits.map(([, name]) => name), ['wavy', 'lob', 'curly']);
+assert.equal([...gallery.matchAll(/<video\b/g)].length, 1, 'only the active portrait uses a video element');
+assert.match(gallery, /<video class="portrait-orbit"[^>]*preload="none"[^>]*muted[^>]*playsinline[^>]*loop/);
+assert.equal([...gallery.matchAll(/data-portrait-step="(?:-1|1)"/g)].length, 2);
+for (const [, name, attributes] of portraits) {
+  for (const key of ['orbit', 'orbit-hd', 'scrub', 'scrub-hd', 'geometry']) {
+    const [, asset] = attributes.match(new RegExp('data-' + key + '="([^"]+)"'));
+    assert.ok(fs.statSync(path.join(root, asset)).size > 0, name + ' must provide ' + key);
+  }
+  const [, geometry] = attributes.match(/data-geometry="([^"]+)"/);
+  const strands = name === 'curly' ? 143516 : 173205;
+  const portrait = require('node:zlib').gunzipSync(fs.readFileSync(path.join(root, geometry)));
+  assert.equal(portrait.toString('ascii', 0, 4), 'MHP1');
+  assert.equal(portrait.readUInt32LE(4), strands, 'each live view must keep all usable strands');
+  assert.ok(attributes.includes('data-strands="' + strands.toLocaleString('en-US') + '"'));
+}
 const lab = read('lab.html');
-assert.match(index, /data-src-hd="static\/assets\/monohair\/portrait-orbit-hd\.mp4"/);
-for (const file of ['portrait-orbit-hd.mp4', 'portrait-still-hd.webp', 'portrait-scrub-hd.webp']) {
+for (const file of ['portrait-still-hd.webp', 'portrait-lob-still-hd.webp', 'portrait-curly-still-hd.webp']) {
   assert.ok(fs.statSync(path.join(root, 'static/assets/monohair', file)).size > 0, 'high-resolution portrait assets should exist');
 }
 assert.match(index, /href="#showcase"/, 'home must link to its video carousel');

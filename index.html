@@ -78,7 +78,7 @@
                 <h1>MAKE IT YOURS<span>.</span></h1>
                 <div class="project-intro">
                     <p class="project-eyebrow">HAIR LAB / 三维发型实验室</p>
-                    <h2>一束头发，<br>由你重新定义。</h2>
+                    <h2><span>一束头发，</span><br><span>由你重新定义。</span></h2>
                     <p class="project-lead">从影像重建发丝，再从目标发型反推剪发、烫发和定型步骤。</p>
                     <div class="project-actions">
                         <a class="project-primary" href="#film"><span aria-hidden="true">▶</span> 观看原理短片</a>
@@ -87,14 +87,41 @@
                     </div>
                 </div>
                 <figure class="portrait" data-portrait>
-                    <div class="portrait-stage">
-                        <picture class="portrait-poster">
-                            <source media="(min-width: 760px)" srcset="static/assets/monohair/portrait-still-hd.webp">
-                            <img src="static/assets/monohair/portrait-smooth-still.webp" width="640" height="640" alt="公开假发样例的三维长卷发头模">
-                        </picture>
-                        <video class="portrait-orbit" data-src="static/assets/monohair/portrait-orbit.mp4" data-src-hd="static/assets/monohair/portrait-orbit-hd.mp4" width="1200" height="1200" preload="none" muted playsinline loop aria-hidden="true" hidden></video>
-                        <canvas class="portrait-frames" role="img" aria-label="长卷发头模的 360° 预渲染展示" hidden></canvas>
-                        <p class="portrait-status" role="status"></p>
+                    <div class="portrait-display" role="group" aria-label="发型头模" aria-roledescription="轮播">
+                        <div class="portrait-card" data-portrait-model="wavy" data-position="current"
+                            data-title="大波浪长发" data-strands="173,205"
+                            data-orbit="static/assets/monohair/portrait-orbit.mp4" data-orbit-hd="static/assets/monohair/portrait-orbit-hd.mp4"
+                            data-scrub="static/assets/monohair/portrait-scrub.webp" data-scrub-hd="static/assets/monohair/portrait-scrub-hd.webp"
+                            data-geometry="static/assets/monohair/portrait.bin.gz">
+                            <img class="portrait-poster" src="static/assets/monohair/portrait-smooth-still.webp"
+                                srcset="static/assets/monohair/portrait-smooth-still.webp 640w, static/assets/monohair/portrait-still-hd.webp 1200w"
+                                sizes="(min-width: 760px) 680px, 340px" width="640" height="640" alt="大波浪长发头模" draggable="false">
+                        </div>
+                        <div class="portrait-card" data-portrait-model="lob" data-position="next" aria-hidden="true" hidden
+                            data-title="分层锁骨发" data-strands="173,205"
+                            data-orbit="static/assets/monohair/portrait-lob-orbit-sd.mp4" data-orbit-hd="static/assets/monohair/portrait-lob-orbit-hd.mp4"
+                            data-scrub="static/assets/monohair/portrait-lob-scrub-sd.webp" data-scrub-hd="static/assets/monohair/portrait-lob-scrub-hd.webp"
+                            data-geometry="static/assets/monohair/portrait-lob.bin.gz">
+                            <img class="portrait-poster" src="static/assets/monohair/portrait-lob-still-sd.webp"
+                                srcset="static/assets/monohair/portrait-lob-still-sd.webp 640w, static/assets/monohair/portrait-lob-still-hd.webp 1200w"
+                                sizes="220px" width="640" height="640" alt="分层锁骨发头模" loading="lazy" decoding="async" draggable="false">
+                        </div>
+                        <div class="portrait-card" data-portrait-model="curly" data-position="previous" aria-hidden="true" hidden
+                            data-title="短卷发" data-strands="143,516" data-hair-color="0x805e46"
+                            data-orbit="static/assets/monohair/portrait-curly-orbit-sd.mp4" data-orbit-hd="static/assets/monohair/portrait-curly-orbit-hd.mp4"
+                            data-scrub="static/assets/monohair/portrait-curly-scrub-sd.webp" data-scrub-hd="static/assets/monohair/portrait-curly-scrub-hd.webp"
+                            data-geometry="static/assets/monohair/portrait-curly.bin.gz">
+                            <img class="portrait-poster" src="static/assets/monohair/portrait-curly-still-sd.webp"
+                                srcset="static/assets/monohair/portrait-curly-still-sd.webp 640w, static/assets/monohair/portrait-curly-still-hd.webp 1200w"
+                                sizes="220px" width="640" height="640" alt="短卷发头模" loading="lazy" decoding="async" draggable="false">
+                        </div>
+                        <div class="portrait-stage" id="portrait-stage">
+                            <video class="portrait-orbit" width="1200" height="1200" preload="none" muted playsinline loop aria-hidden="true" hidden></video>
+                            <canvas class="portrait-frames" role="img" aria-label="大波浪长发头模的 360° 预览" hidden></canvas>
+                            <p class="portrait-status" role="status"></p>
+                        </div>
+                        <button class="portrait-arrow portrait-prev" type="button" data-portrait-step="-1" aria-label="上一个头模" aria-controls="portrait-stage" hidden><span aria-hidden="true">‹</span></button>
+                        <button class="portrait-arrow portrait-next" type="button" data-portrait-step="1" aria-label="下一个头模" aria-controls="portrait-stage" hidden><span aria-hidden="true">›</span></button>
                     </div>
                     <div class="portrait-tools" hidden>
                         <div class="portrait-views" role="group" aria-label="三维头模视角">
@@ -105,8 +132,12 @@
                         <button type="button" data-spin aria-pressed="false">自动旋转</button>
                         <button class="portrait-load" type="button" aria-pressed="false" hidden>全量实时 3D</button>
                     </div>
-                    <figcaption><span>BIG WAVY / 173,205 根发丝</span><span>拖动观察 · 360°</span></figcaption>
                     <noscript><p>启用 JavaScript 后可旋转查看三维头模。</p></noscript>
+                    <figcaption aria-live="polite" aria-atomic="true">
+                        <strong data-portrait-title>大波浪长发</strong>
+                        <span data-portrait-strands>173,205 根发丝</span>
+                        <span class="portrait-position" data-portrait-position hidden>01 / 03</span>
+                    </figcaption>
                 </figure>
             </div>
             <ol class="container project-flow" aria-label="项目流程">

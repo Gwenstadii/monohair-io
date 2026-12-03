@@ -4,8 +4,8 @@ import { enhanceHair } from './strand-renderer.js';
 
 const asset = new URL('../assets/monohair/portrait.bin.gz', import.meta.url);
 
-async function readPortrait() {
-    const response = await fetch(asset);
+async function readPortrait(source, signal) {
+    const response = await fetch(source, { signal });
     if (!response.ok) throw new Error('Missing portrait');
     let buffer = await response.arrayBuffer();
     const magic = new Uint8Array(buffer, 0, 2);
@@ -13,6 +13,7 @@ async function readPortrait() {
         const unpacked = new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'));
         buffer = await new Response(unpacked).arrayBuffer();
     }
+    signal?.throwIfAborted();
     const header = new DataView(buffer);
     const strands = header.getUint32(4, true);
     const vertices = header.getUint32(8, true);
@@ -38,14 +39,16 @@ async function readPortrait() {
     return { points, offsets, head: new Float32Array(tail, 0, headVertices * 3), faces: new Uint32Array(tail, headVertices * 12, indices) };
 }
 
-export async function openPortrait(stage, { onSpin, onLost, onPhase, onInteract }) {
+export async function openPortrait(stage, { source = asset, hairColor = 0xa47d59, signal, onSpin, onLost, onPhase, onInteract }) {
+    signal?.throwIfAborted();
     onPhase('webgl');
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
     let geometry;
     try {
         onPhase('asset');
-        geometry = await readPortrait();
+        geometry = await readPortrait(source, signal);
+        signal?.throwIfAborted();
     } catch (error) {
         renderer.dispose();
         renderer.forceContextLoss();
@@ -73,7 +76,7 @@ export async function openPortrait(stage, { onSpin, onLost, onPhase, onInteract 
     scene.add(new THREE.Mesh(bust, new THREE.MeshStandardMaterial({ color: 0x89929b, metalness: .22, roughness: .78, side: THREE.DoubleSide })));
     const strands = new THREE.BufferGeometry();
     strands.setAttribute('position', new THREE.BufferAttribute(points, 3));
-    const lines = new THREE.LineSegments(strands, new THREE.LineBasicMaterial({ color: 0xa47d59, opacity: .88 }));
+    const lines = new THREE.LineSegments(strands, new THREE.LineBasicMaterial({ color: hairColor, opacity: .88 }));
     scene.add(enhanceHair(lines, offsets));
     const uniforms = lines.userData.strandRenderer.material.uniforms;
     uniforms.radius.value = .000105;
