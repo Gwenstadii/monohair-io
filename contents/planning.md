@@ -85,9 +85,32 @@
 <p class="planning-chart-note">斜纹条表示逐根复制目标发丝的几何参考上限。</p>
 </figure>
 
-### Agent 会找方案，也会找捷径
+<h3 id="agent-planning">Agent 会找方案，也会找捷径</h3>
 
-单步实验中，Agent 调用几何求解器时做出了接近流水线的剪法；自行填写手法参数的表现较弱。全流程的分数要在相同干剪约束下比较：
+单步实验中，Agent 调用几何求解器时做出了接近流水线的剪法，自行填写手法参数的表现较弱。
+
+<div class="planning-agent-media">
+<figure class="planning-agent-tools">
+<img src="static/assets/monohair/planning-agent-tools.webp" width="960" height="760" loading="lazy" decoding="async" alt="Agent 工具图，预览剪法处于高亮，周围还连接状态检查、建议剪法、应用剪法、设定烫发、评估、撤销和确认">
+<figcaption>
+<strong>Agent 怎么试剪</strong>
+<p>先查看当前发型，预览候选剪法并评估轮廓，再决定应用、撤销还是继续调整。</p>
+</figcaption>
+</figure>
+<figure class="planning-agent-case">
+<ol class="planning-agent-frames" aria-label="发型互换案例的三个画面">
+<li><img src="static/assets/monohair/planning-agent-target.webp" width="456" height="432" loading="lazy" decoding="async" alt="侧前方视角，目标发型的前区向一侧梳理"><span>目标发型</span></li>
+<li><img src="static/assets/monohair/planning-agent-trim.webp" width="456" height="432" loading="lazy" decoding="async" alt="干剪阶段，红色标出待修剪的发丝"><span>干剪修形</span></li>
+<li><img src="static/assets/monohair/planning-agent-result.webp" width="456" height="432" loading="lazy" decoding="async" alt="同一侧前方视角，Agent 方案完成后发丝的走向与轮廓"><span>方案结果</span></li>
+</ol>
+<figcaption>
+<div><strong>发型互换 A → B</strong><p>工作台案例 · 通用人台重渲染</p><p>红色标出干剪时待修剪的发丝。</p></div>
+<a href="static/assets/monohair/swap-agent.mp4">观看完整演示 <span aria-hidden="true">↗</span></a>
+</figcaption>
+</figure>
+</div>
+
+全流程的分数按相同的干剪约束比较。
 
 | 干剪条件 | 自动流水线 | Agent 最佳单次 |
 | :--- | ---: | ---: |
