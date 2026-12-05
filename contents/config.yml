@@ -7,7 +7,7 @@ page-links:
     after: '#film'
   - text: 剪前／剪后
     href: '#comparison'
-    after: '#planning'
+    after: '#workbench'
 sections:
   - id: film
     nav: 原理短片
@@ -17,3 +17,7 @@ sections:
     nav: 剪烫规划
     eyebrow: 02 / 反向规划
     title: 给定一个发型，怎么剪出来？
+  - id: workbench
+    nav: 工作台
+    eyebrow: 03 / 发型工作台
+    title: 从选中发束到完成造型

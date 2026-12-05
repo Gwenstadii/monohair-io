@@ -53,7 +53,7 @@ assert.match(scripts, /typesetPromise/, 'MathJax should be invoked with typesetP
 assert.equal(/MathJax\.typeset\(\)/.test(scripts), false, 'MathJax.typeset() should not be called repeatedly per section');
 assert.equal(/const\s+section_names\s*=/.test(scripts), false, 'section list should come from configuration instead of a JS constant');
 assert.equal(/^nav:\s*$/m.test(config), false, 'navigation should be derived from sections instead of a separate nav list');
-assert.deepEqual(projectConfig.sections.map(({ id }) => id), ['film', 'planning']);
+assert.deepEqual(projectConfig.sections.map(({ id }) => id), ['film', 'planning', 'workbench']);
 assert.doesNotMatch(index.replace(/<[^>]*>/g, '') + config, /monohair|项目与来源/i, 'removed project name and source navigation must not reappear');
 assert.equal(/sections:\n(?:\s+-\s+\w+\n?)+$/m.test(config), false, 'sections should not be a plain string list');
 assert.equal(/<ul class="navbar-nav ms-auto me-4 my-3 my-lg-0">\s*<li/s.test(index), false, 'navigation items should be rendered from configuration');
@@ -68,8 +68,9 @@ const rendered = projectConfig.sections.map(({ id, nav, title }) => {
 assert.match(rendered[0], /<video controls playsinline preload="none"[^>]*hair-principles-4k\.mp4/, 'film should not load or autoplay before the viewer plays it');
 assert.ok(fs.statSync(path.join(root, 'static/assets/monohair/hair-principles-4k.mp4')).size < 100 * 1024 ** 2, 'film must fit the GitHub file size limit');
 assert.deepEqual([...rendered[0].matchAll(/hair-principles-4k\.mp4#t=(\d+)"/g)].map(([, seconds]) => Number(seconds)), [10, 26, 80]);
-assert.ok(projectConfig['page-links'].some(link => link.href === '#comparison'));
+assert.equal(projectConfig['page-links'].find(link => link.href === '#comparison')?.after, '#workbench');
 const planning = rendered[1];
+const workbench = rendered[2];
 const gallery = index.match(/<figure class="portrait"[\s\S]*?<\/figure>/)[0];
 const portraits = [...gallery.matchAll(/<div class="portrait-card" data-portrait-model="([^"]+)"([^>]*)>/g)];
 assert.deepEqual(portraits.map(([, name]) => name), ['wavy', 'lob', 'curly']);
@@ -119,6 +120,9 @@ assert.match(planning, /<h3 id="agent-planning">/);
 assert.equal([...planning.matchAll(/<img src="[^"]+\/planning-agent-[^"]+\.webp"[^>]+alt="[^"]+"/g)].length, 4, 'Agent illustrations should have text alternatives');
 assert.match(planning, /0\.919 不是可执行的理发方案/, 'constrained evaluation should distinguish the shortcut score');
 assert.match(planning, /<table>[\s\S]*?0\.789[\s\S]*?0\.810[\s\S]*?0\.846[\s\S]*?0\.919[\s\S]*?<\/table>/, 'Agent results should be grouped by matching dry-trim constraints');
+assert.deepEqual([...workbench.matchAll(/class="workbench-view" id="workbench-([^"]+)"/g)].map(([, panel]) => panel), ['edit', 'process', 'compare']);
+assert.equal([...workbench.matchAll(/<img src="static\/assets\/workbench\/[^"]+"[^>]+alt="[^"]+"/g)].length, 3, 'workbench screenshots should have text alternatives');
+assert.doesNotMatch(workbench, /127\.0\.0\.1|\/api\/|<canvas\b/i, 'workbench tour should use static media');
 for (const [, asset] of [index, lab, ...rendered].join('\n').matchAll(/\b(?:src|href|poster)="([^"#:]+)"/g)) {
   const resolved = new URL(asset, projectBase);
   assert.ok(resolved.href.startsWith(projectBase.href), `${asset} must resolve inside the project site`);

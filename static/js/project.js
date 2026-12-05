@@ -13,6 +13,57 @@ function initSectionTransitions(root) {
     root.querySelectorAll('[data-section-intro]').forEach(intro => observer.observe(intro));
 }
 
+function initWorkbenchTour(root) {
+    const tabList = root?.querySelector('[data-workbench-tabs]');
+    if (!tabList) return;
+
+    const tabs = [...tabList.querySelectorAll('a')];
+    const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+    if (!tabs.length || panels.some(panel => !root.contains(panel))) return;
+
+    function selectTab(index) {
+        tabs.forEach((tab, position) => {
+            const selected = position === index;
+            tab.setAttribute('aria-selected', String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+            panels[position].hidden = !selected;
+        });
+    }
+
+    tabList.setAttribute('role', 'tablist');
+    tabs.forEach((tab, index) => {
+        const panel = panels[index];
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', panel.id);
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', tab.id);
+        panel.tabIndex = 0;
+
+        tab.addEventListener('click', event => {
+            if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            event.preventDefault();
+            selectTab(index);
+        });
+
+        tab.addEventListener('keydown', event => {
+            let nextIndex;
+            switch (event.key) {
+                case 'ArrowLeft': nextIndex = (index + tabs.length - 1) % tabs.length; break;
+                case 'ArrowRight': nextIndex = (index + 1) % tabs.length; break;
+                case 'Home': nextIndex = 0; break;
+                case 'End': nextIndex = tabs.length - 1; break;
+                case ' ': nextIndex = index; break;
+                default: return;
+            }
+            event.preventDefault();
+            selectTab(nextIndex);
+            tabs[nextIndex].focus({ preventScroll: true });
+        });
+    });
+
+    selectTab(Math.max(0, tabs.findIndex(tab => tab.hash === window.location.hash)));
+}
+
 function initSpecimen(root) {
     if (!root) return;
 

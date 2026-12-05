@@ -362,6 +362,7 @@ window.addEventListener('DOMContentLoaded', event => {
             const finalSections = ['comparison', 'outro'].map(id => document.getElementById(id)).filter(Boolean);
             document.getElementById('sections')?.append(...finalSections);
             initPrinciplesFilm(document.getElementById('film'));
+            initWorkbenchTour(document.getElementById('workbench'));
             activateScrollSpy();
             document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
             initSectionTransitions(document.getElementById('sections'));
