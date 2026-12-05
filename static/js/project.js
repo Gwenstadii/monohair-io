@@ -30,7 +30,11 @@ function initWorkbenchTour(root) {
         });
     }
 
+    const wideLayout = window.matchMedia('(min-width: 850px)');
+    const updateOrientation = () => tabList.setAttribute('aria-orientation', wideLayout.matches ? 'vertical' : 'horizontal');
     tabList.setAttribute('role', 'tablist');
+    updateOrientation();
+    wideLayout.addEventListener('change', updateOrientation);
     tabs.forEach((tab, index) => {
         const panel = panels[index];
         tab.setAttribute('role', 'tab');
@@ -46,9 +50,12 @@ function initWorkbenchTour(root) {
         });
 
         tab.addEventListener('keydown', event => {
+            if (!wideLayout.matches && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) return;
             let nextIndex;
             switch (event.key) {
+                case 'ArrowUp':
                 case 'ArrowLeft': nextIndex = (index + tabs.length - 1) % tabs.length; break;
+                case 'ArrowDown':
                 case 'ArrowRight': nextIndex = (index + 1) % tabs.length; break;
                 case 'Home': nextIndex = 0; break;
                 case 'End': nextIndex = tabs.length - 1; break;
