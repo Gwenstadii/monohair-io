@@ -363,6 +363,7 @@ window.addEventListener('DOMContentLoaded', event => {
             document.getElementById('sections')?.append(...finalSections);
             initPrinciplesFilm(document.getElementById('film'));
             initWorkbenchTour(document.getElementById('workbench'));
+            initScoreComparison(document.getElementById('planning-iou'));
             activateScrollSpy();
             document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
             initSectionTransitions(document.getElementById('sections'));

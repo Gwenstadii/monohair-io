@@ -235,7 +235,7 @@ function setupPortrait(root) {
         });
         const model = currentModel();
         title.textContent = model.title;
-        strands.textContent = model.strands + ' 根发丝';
+        strands.textContent = `${model.strands} 根发丝 · 平均 ${model.avg} cm`;
         position.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0');
         frames.setAttribute('aria-label', model.title + '头模的 360° 预览');
 
@@ -335,7 +335,7 @@ function setupPortrait(root) {
         angle = previewAngle();
         load.disabled = true;
         syncPlayback();
-        status.textContent = '正在加载全量发丝…';
+        status.textContent = `准备加载 · ${currentModel().mb} MB`;
         const request = new AbortController();
         geometryRequest = request;
         const model = currentModel();
@@ -348,7 +348,17 @@ function setupPortrait(root) {
                 source: model.geometry,
                 hairColor: model.hairColor ? Number(model.hairColor) : undefined,
                 signal: request.signal,
-                onPhase: value => { phase = value; },
+                onPhase: (value, progress) => {
+                    if (request.signal.aborted) return;
+                    phase = value;
+                    const labels = {
+                        webgl: '初始化 3D',
+                        asset: `加载 ${model.mb} MB${progress == null ? '…' : ' · ' + progress + '%'}`,
+                        decode: '正在解码发丝…',
+                        render: '正在绘制头模…'
+                    };
+                    status.textContent = labels[value];
+                },
                 onSpin: showSpin,
                 onInteract: () => selectView(),
                 onLost: () => {
@@ -364,7 +374,7 @@ function setupPortrait(root) {
             root.classList.add('portrait-ready');
             showSurface();
             live.view(angle);
-            status.textContent = '';
+            status.textContent = '拖动旋转 · 滚轮或双指缩放';
             load.textContent = '返回轻量预览';
             load.setAttribute('aria-pressed', 'true');
         } catch (error) {

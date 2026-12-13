@@ -65,6 +65,10 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarResponsive">
                 <ul id="navbar-items" class="navbar-nav ms-auto me-4 my-3 my-lg-0"></ul>
+                <div class="resources nav-resources">
+                    <a href="static/assets/hair-lab-brief.pdf" target="_blank" rel="noopener">项目简报 PDF <span aria-hidden="true">↗</span></a>
+                    <a href="https://github.com/Gwenstadii/monohair-io" target="_blank" rel="noopener" title="GitHub 展示页源码" aria-label="GitHub 展示页源码">GitHub · 展示页 <span aria-hidden="true">↗</span></a>
+                </div>
             </div>
         </div>
     </nav>
@@ -77,18 +81,24 @@
             <div class="container px-5 project-hero">
                 <h1>MAKE IT YOURS<span>.</span></h1>
                 <div class="project-intro">
-                    <p class="project-eyebrow">HAIR LAB / 三维发型实验室</p>
+                    <p class="project-eyebrow">3D 视觉课程项目 · 2026</p>
                     <h2><span>一束头发，</span><br><span>由你重新定义。</span></h2>
-                    <p class="project-lead">从影像重建发丝，再从目标发型反推剪发、烫发和定型步骤。</p>
+                    <p class="project-lead">从单目视频重建三维发丝，再从目标发型反推剪发、烫发和定型步骤。</p>
                     <div class="project-actions">
                         <a class="project-primary" href="#film"><span aria-hidden="true">▶</span> 观看原理短片</a>
-                        <a class="project-secondary" href="#planning">看剪烫如何规划 <span aria-hidden="true">↓</span></a>
-                        <a class="project-secondary" href="#showcase">步骤演示 <span aria-hidden="true">↓</span></a>
+                        <div class="resources">
+                            <a href="static/assets/hair-lab-brief.pdf" target="_blank" rel="noopener">项目简报 <span aria-hidden="true">↗</span></a>
+                            <a href="https://github.com/Gwenstadii/monohair-io" target="_blank" rel="noopener" title="GitHub 展示页源码" aria-label="GitHub 展示页源码">展示页源码 <span aria-hidden="true">↗</span></a>
+                        </div>
+                        <div class="section-jumps">
+                            <a class="project-secondary" href="#planning">剪烫规划 <span aria-hidden="true">↓</span></a>
+                            <a class="project-secondary" href="#showcase">步骤演示 <span aria-hidden="true">↓</span></a>
+                        </div>
                     </div>
                 </div>
                 <figure class="portrait" data-portrait>
                     <div class="portrait-display" role="group" aria-label="发型头模" aria-roledescription="轮播">
-                        <div class="portrait-card" data-portrait-model="wavy" data-position="current"
+                        <div class="portrait-card" data-portrait-model="wavy" data-mb="29.7" data-avg="16.9" data-position="current"
                             data-title="大波浪长发" data-strands="173,205"
                             data-orbit="static/assets/monohair/portrait-orbit.mp4" data-orbit-hd="static/assets/monohair/portrait-orbit-hd.mp4"
                             data-scrub="static/assets/monohair/portrait-scrub.webp" data-scrub-hd="static/assets/monohair/portrait-scrub-hd.webp"
@@ -97,7 +107,7 @@
                                 srcset="static/assets/monohair/portrait-smooth-still.webp 640w, static/assets/monohair/portrait-still-hd.webp 1200w"
                                 sizes="(min-width: 760px) 680px, 340px" width="640" height="640" alt="大波浪长发头模" draggable="false">
                         </div>
-                        <div class="portrait-card" data-portrait-model="lob" data-position="next" aria-hidden="true" hidden
+                        <div class="portrait-card" data-portrait-model="lob" data-mb="25.2" data-avg="12.7" data-position="next" aria-hidden="true" hidden
                             data-title="分层锁骨发" data-strands="173,205"
                             data-orbit="static/assets/monohair/portrait-lob-orbit-sd.mp4" data-orbit-hd="static/assets/monohair/portrait-lob-orbit-hd.mp4"
                             data-scrub="static/assets/monohair/portrait-lob-scrub-sd.webp" data-scrub-hd="static/assets/monohair/portrait-lob-scrub-hd.webp"
@@ -106,7 +116,7 @@
                                 srcset="static/assets/monohair/portrait-lob-still-sd.webp 640w, static/assets/monohair/portrait-lob-still-hd.webp 1200w"
                                 sizes="220px" width="640" height="640" alt="分层锁骨发头模" loading="lazy" decoding="async" draggable="false">
                         </div>
-                        <div class="portrait-card" data-portrait-model="curly" data-position="previous" aria-hidden="true" hidden
+                        <div class="portrait-card" data-portrait-model="curly" data-mb="18.7" data-avg="7.2" data-position="previous" aria-hidden="true" hidden
                             data-title="短卷发" data-strands="143,516" data-hair-color="0x805e46"
                             data-orbit="static/assets/monohair/portrait-curly-orbit-sd.mp4" data-orbit-hd="static/assets/monohair/portrait-curly-orbit-hd.mp4"
                             data-scrub="static/assets/monohair/portrait-curly-scrub-sd.webp" data-scrub-hd="static/assets/monohair/portrait-curly-scrub-hd.webp"
@@ -135,7 +145,7 @@
                     <noscript><p>启用 JavaScript 后可旋转查看三维头模。</p></noscript>
                     <figcaption aria-live="polite" aria-atomic="true">
                         <strong data-portrait-title>大波浪长发</strong>
-                        <span data-portrait-strands>173,205 根发丝</span>
+                        <span data-portrait-strands>173,205 根发丝 · 平均 16.9 cm</span>
                         <span class="portrait-position" data-portrait-position hidden>01 / 03</span>
                     </figcaption>
                 </figure>
@@ -160,27 +170,27 @@
         <div class="lab-carousel" role="group" aria-label="发型改造视频" aria-roledescription="轮播" aria-describedby="lab-help" tabindex="0">
             <div class="lab-viewport">
                 <div class="lab-deck">
-                    <a class="lab-slide" href="static/assets/monohair/long-to-short.mp4" aria-label="播放长发剪短，封面为剪短后的人台短发" data-title="长发剪短" data-summary="修剪外轮廓，分区提拉建立层次，再吹整和干剪微调。" data-meta="几何规划器 · 人台重渲染">
+                    <a class="lab-slide" href="static/assets/monohair/long-to-short.mp4" aria-label="播放长发剪短，封面为剪短后的人台短发" data-title="长发剪短" data-summary="修剪外轮廓，分区提拉建立层次，再吹整和干剪微调。" data-meta="共 14 段 · 10 步操作">
                         <img src="static/assets/monohair/long-to-short-finished.jpg" width="960" height="540" alt="" loading="lazy" decoding="async" draggable="false">
                         <span class="lab-play"><span aria-hidden="true">▶</span> 播放视频</span>
                     </a>
-                    <a class="lab-slide" href="static/assets/monohair/wavy-to-curly.mp4" aria-label="播放长卷发变短卷发，封面为烫卷后的人台短发" data-title="长卷发 → 短卷发" data-summary="提拉并剪短发束，再上杠、定型和干剪，观察长度、卷度和轮廓的变化。" data-meta="剪发与烫发 · 人台重渲染">
+                    <a class="lab-slide" href="static/assets/monohair/wavy-to-curly.mp4" aria-label="播放长卷发变短卷发，封面为烫卷后的人台短发" data-title="长卷发 → 短卷发" data-summary="提拉并剪短发束，再上杠、定型和干剪，观察长度、卷度和轮廓的变化。" data-meta="共 14 段 · 10 步操作">
                         <img src="static/assets/monohair/wavy-to-curly-finished.jpg" width="960" height="540" alt="" loading="lazy" decoding="async" draggable="false">
                         <span class="lab-play"><span aria-hidden="true">▶</span> 播放视频</span>
                     </a>
-                    <a class="lab-slide" href="static/assets/monohair/swap-agent.mp4" aria-label="播放发型互换 A 到 B，Agent 规划" data-title="发型互换 A → B · Agent" data-summary="查看 Agent 为同一目标发型安排的剪烫步骤，可与后面的几何规划器方案对照。" data-meta="Agent 规划 · 人台重渲染">
+                    <a class="lab-slide" href="static/assets/monohair/swap-agent.mp4" aria-label="播放发型互换 A 到 B，Agent 规划" data-title="发型互换 A → B · Agent" data-summary="查看 Agent 为同一目标发型安排的剪烫步骤，可与后面的几何规划器方案对照。" data-meta="共 7 段 · 3 步操作">
                         <img src="static/assets/monohair/swap-agent-poster.jpg" width="960" height="540" alt="" loading="lazy" decoding="async" draggable="false">
                         <span class="lab-play"><span aria-hidden="true">▶</span> 播放视频</span>
                     </a>
-                    <a class="lab-slide" href="static/assets/monohair/layered-lob.mp4" aria-label="播放大波浪剪成分层 Lob" data-title="大波浪剪成分层 Lob" data-summary="用六步沙龙剪法依次确定外轮廓、建立内层层次，再做脸侧修饰和点剪。" data-meta="六步方案 · 01:36">
+                    <a class="lab-slide" href="static/assets/monohair/layered-lob.mp4" aria-label="播放大波浪剪成分层 Lob" data-title="大波浪剪成分层 Lob" data-summary="用六步沙龙剪法依次确定外轮廓、建立内层层次，再做脸侧修饰和点剪。" data-meta="共 6 步操作 · 01:36">
                         <img src="static/assets/monohair/layered-lob-poster.jpg" width="640" height="360" alt="" loading="lazy" decoding="async" draggable="false">
                         <span class="lab-play"><span aria-hidden="true">▶</span> 播放视频</span>
                     </a>
-                    <a class="lab-slide" href="static/assets/monohair/swap-reverse.mp4" aria-label="播放发型互换 B 到 A，几何规划器" data-title="发型互换 B → A · 几何规划器" data-summary="交换起始发型和目标发型，观察几何规划器如何处理反向改造。" data-meta="几何规划器 · 人台重渲染">
+                    <a class="lab-slide" href="static/assets/monohair/swap-reverse.mp4" aria-label="播放发型互换 B 到 A，几何规划器" data-title="发型互换 B → A · 几何规划器" data-summary="交换起始发型和目标发型，观察几何规划器如何处理反向改造。" data-meta="共 7 段 · 3 步操作">
                         <img src="static/assets/monohair/swap-reverse-poster.jpg" width="960" height="540" alt="" loading="lazy" decoding="async" draggable="false">
                         <span class="lab-play"><span aria-hidden="true">▶</span> 播放视频</span>
                     </a>
-                    <a class="lab-slide" href="static/assets/monohair/swap-solver.mp4" aria-label="播放发型互换 A 到 B，几何规划器" data-title="发型互换 A → B · 几何规划器" data-summary="同样从发型 A 改造成发型 B，回看几何规划器为这个目标安排的操作。" data-meta="几何规划器 · 人台重渲染">
+                    <a class="lab-slide" href="static/assets/monohair/swap-solver.mp4" aria-label="播放发型互换 A 到 B，几何规划器" data-title="发型互换 A → B · 几何规划器" data-summary="同样从发型 A 改造成发型 B，回看几何规划器为这个目标安排的操作。" data-meta="共 7 段 · 3 步操作">
                         <img src="static/assets/monohair/swap-solver-poster.jpg" width="960" height="540" alt="" loading="lazy" decoding="async" draggable="false">
                         <span class="lab-play"><span aria-hidden="true">▶</span> 播放视频</span>
                     </a>
@@ -211,18 +221,21 @@
                     <p class="project-eyebrow">剪前／剪后</p>
                     <h2 id="comparison-heading">剪掉哪些发丝？</h2>
                 </div>
-                <p>以分层锁骨发为例。切换视角，拖动分割线，观察发尾长度、颈侧轮廓和顶区层次的变化。</p>
+                <p>先看修齐外轮廓后的长度，再看分层和点剪怎样改变发尾。切换视角，拖动分割线对照原发型。</p>
             </header>
             <figure class="specimen" data-specimen>
                 <div class="specimen-bar">
-                    <strong>分层锁骨发</strong>
+                    <fieldset class="view-picker case-picker" aria-label="剪发进度" hidden>
+                        <label><input type="radio" name="specimen-plan" value="outline"><span>修外轮廓 · 2 步</span></label>
+                        <label><input type="radio" name="specimen-plan" value="full" checked><span>分层锁骨发 · 6 步</span></label>
+                    </fieldset>
                     <fieldset class="view-picker" aria-label="观察角度" hidden>
                         <label><input type="radio" name="specimen-view" value="front" checked><span>正面</span></label>
                         <label><input type="radio" name="specimen-view" value="side"><span>侧面</span></label>
                         <label><input type="radio" name="specimen-view" value="back"><span>背面</span></label>
                     </fieldset>
                 </div>
-                <div class="specimen-stage" data-view="front" role="img" aria-label="正面对照，左侧为剪前波浪长发，右侧为剪后的分层锁骨发">
+                <div class="specimen-stage" data-view="front" data-plan="full" role="img" aria-label="正面对照，左侧为剪前波浪长发，右侧为剪后的分层锁骨发">
                     <img class="specimen-layer" src="static/assets/monohair/lob-front-after.webp"
                         data-front="static/assets/monohair/lob-front-after.webp" data-side="static/assets/monohair/lob-side-after.webp" data-back="static/assets/monohair/lob-back-after.webp"
                         width="1600" height="1120" alt="" loading="lazy" decoding="async" draggable="false">
@@ -235,11 +248,11 @@
                     <span class="specimen-label specimen-label-after" aria-hidden="true">剪后</span>
                     <span class="specimen-split" aria-hidden="true"></span>
                 </div>
-                <div class="specimen-controls" hidden>
-                    <label for="specimen-split">拖动对比分割线</label>
+                <div class="split-keyboard" hidden>
+                    <label for="specimen-split">拖动分割线，或用左右方向键调整</label>
                     <input id="specimen-split" type="range" min="0" max="100" value="50" aria-valuetext="剪前占 50%">
                 </div>
-                <figcaption>同一头模、机位与尺度 · 按剪发方案渲染<span class="specimen-message" role="status"></span></figcaption>
+                <figcaption><span data-cut-note>分层锁骨发 · 完成全部 6 步</span><span class="specimen-message" role="status"></span></figcaption>
             </figure>
         </div>
     </section>
@@ -259,7 +272,34 @@
     </section>
 
     <!-- Footer-->
+    <dialog class="media-dialog" id="media-dialog" aria-labelledby="media-title">
+        <div class="media-bar">
+            <strong id="media-title"></strong>
+            <button type="button" class="media-zoom">原始尺寸</button>
+            <button type="button" class="media-close" aria-label="关闭预览" autofocus>×</button>
+        </div>
+        <div class="media-content"></div>
+    </dialog>
+
     <footer class="project-footer">
+        <div class="container project-notes">
+            <div>
+                <h3>课程贡献与致谢</h3>
+                <p>项目组在已有的发丝重建方法上实现了剪烫操作、目标发型反向规划和工作台，并比较了几何规划器与 Agent 的结果。</p>
+                <p>感谢 <a href="https://github.com/KeyuWu-CS/MonoHair" target="_blank" rel="noopener">CVPR 2024 发丝重建项目</a> 提供基线与公开假发样例（CC BY-NC 4.0）。</p>
+            </div>
+            <details class="citation">
+                <summary>引用本页 · BibTeX</summary>
+                <pre tabindex="0">@misc{hairlab2026,
+  title = {{HAIR LAB}: 三维发丝重建与反向剪烫规划},
+  year = {2026},
+  howpublished = {3D 视觉课程项目展示页},
+  url = {<span data-cite-url></span>}
+}</pre>
+                <button type="button" data-copy-citation>复制 BibTeX</button>
+                <span role="status"></span>
+            </details>
+        </div>
         <div class="container footer-content">
             <div id="copyright-text">HAIR LAB / 三维发型实验室</div>
             <div class="footer-links">

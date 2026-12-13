@@ -4,10 +4,26 @@ import { enhanceHair } from './strand-renderer.js';
 
 const asset = new URL('../assets/monohair/portrait.bin.gz', import.meta.url);
 
-async function readPortrait(source, signal) {
+async function readPortrait(source, signal, onPhase) {
     const response = await fetch(source, { signal });
     if (!response.ok) throw new Error('Missing portrait');
-    let buffer = await response.arrayBuffer();
+    const total = Number(response.headers.get('content-length'));
+    let data = response;
+    if (response.body && total && !response.headers.has('content-encoding') && window.TransformStream) {
+        let received = 0;
+        let last = -1;
+        data = new Response(response.body.pipeThrough(new TransformStream({
+            transform(chunk, controller) {
+                received += chunk.byteLength;
+                const percent = Math.min(100, Math.floor(100 * received / total));
+                if (percent !== last) onPhase('asset', percent);
+                last = percent;
+                controller.enqueue(chunk);
+            }
+        })));
+    }
+    let buffer = await data.arrayBuffer();
+    onPhase('decode');
     const magic = new Uint8Array(buffer, 0, 2);
     if (magic[0] === 31 && magic[1] === 139) {
         const unpacked = new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'));
@@ -47,7 +63,7 @@ export async function openPortrait(stage, { source = asset, hairColor = 0xa47d59
     let geometry;
     try {
         onPhase('asset');
-        geometry = await readPortrait(source, signal);
+        geometry = await readPortrait(source, signal, onPhase);
         signal?.throwIfAborted();
     } catch (error) {
         renderer.dispose();
@@ -89,7 +105,7 @@ export async function openPortrait(stage, { source = asset, hairColor = 0xa47d59
     const controls = new OrbitControls(camera, canvas);
     canvas.style.touchAction = 'pan-y';
     controls.enableDamping = true;
-    controls.enableZoom = false;
+    controls.enableZoom = true;
     controls.enablePan = false;
     controls.autoRotateSpeed = .42;
     const bounds = new THREE.Box3().setFromArray(points);
@@ -135,6 +151,8 @@ export async function openPortrait(stage, { source = asset, hairColor = 0xa47d59
         camera.updateProjectionMatrix();
         const direction = camera.position.clone().sub(controls.target).normalize();
         const distance = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.max(1, 1 / camera.aspect) * .88;
+        controls.minDistance = distance * .48;
+        controls.maxDistance = distance * 1.65;
         camera.position.copy(controls.target).addScaledVector(direction, distance);
         controls.update();
         dirty = true;

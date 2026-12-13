@@ -21,6 +21,8 @@ function initWorkbenchTour(root) {
     const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
     if (!tabs.length || panels.some(panel => !root.contains(panel))) return;
 
+    panels.forEach(initWorkbenchPreview);
+
     function selectTab(index) {
         tabs.forEach((tab, position) => {
             const selected = position === index;
@@ -75,7 +77,9 @@ function initSpecimen(root) {
     if (!root) return;
 
     const stage = root.querySelector('.specimen-stage');
-    const picker = root.querySelector('.view-picker');
+    const picker = root.querySelector('.view-picker:not(.case-picker)');
+    const plans = root.querySelector('.case-picker');
+    const note = root.querySelector('[data-cut-note]');
     const slider = root.querySelector('input[type="range"]');
     const message = root.querySelector('.specimen-message');
     const layers = [...stage.querySelectorAll('.specimen-layer')];
@@ -83,12 +87,14 @@ function initSpecimen(root) {
 
     async function updateView() {
         const view = picker.querySelector('input:checked');
+        const plan = plans.querySelector('input:checked').value;
         const request = ++viewRequest;
         message.textContent = '';
-        if (view.value === stage.dataset.view) return;
+        if (view.value === stage.dataset.view && plan === stage.dataset.plan) return;
 
         const sources = layers.map(layer => layer.dataset[view.value]);
-        message.textContent = '正在加载视角…';
+        if (plan === 'outline') sources[0] = `static/assets/monohair/outline-${view.value}.webp`;
+        message.textContent = '正在加载对照…';
         try {
             await Promise.all(sources.map(source => {
                 const preview = new Image();
@@ -98,14 +104,19 @@ function initSpecimen(root) {
         } catch {
             if (request !== viewRequest) return;
             picker.querySelector('input[value="' + stage.dataset.view + '"]').checked = true;
-            message.textContent = '视角加载失败，请再试一次。';
+            plans.querySelector(`input[value="${stage.dataset.plan}"]`).checked = true;
+            message.textContent = '加载失败，请再试一次。';
             return;
         }
         if (request !== viewRequest) return;
         layers.forEach((layer, index) => { layer.src = sources[index]; });
         stage.dataset.view = view.value;
+        stage.dataset.plan = plan;
+        note.textContent = plan === 'outline'
+            ? '修外轮廓 · 前 2 步有 30,009 根发丝剪短超过 2 cm'
+            : '分层锁骨发 · 完成全部 6 步';
         const angle = view.parentElement.textContent.trim();
-        stage.setAttribute('aria-label', `${angle}对照，左侧为剪前波浪长发，右侧为剪后的分层锁骨发`);
+        stage.setAttribute('aria-label', `${angle}对照，左侧为剪前波浪长发，右侧为${note.textContent}`);
         message.textContent = '';
     }
 
@@ -120,10 +131,13 @@ function initSpecimen(root) {
         updateSplit();
     }
 
+    plans.addEventListener('change', updateView);
     picker.addEventListener('change', updateView);
     slider.addEventListener('input', updateSplit);
     stage.addEventListener('pointerdown', (event) => {
         if (!event.isPrimary || event.button !== 0) return;
+        event.preventDefault();
+        slider.focus({ preventScroll: true });
         stage.setPointerCapture(event.pointerId);
         dragSplit(event);
     });
@@ -132,8 +146,54 @@ function initSpecimen(root) {
     });
     stage.classList.add('is-interactive');
     updateSplit();
+    plans.hidden = false;
     picker.hidden = false;
     slider.parentElement.hidden = false;
+}
+
+function initScoreComparison(chart) {
+    const rows = [...(chart?.querySelectorAll('.planning-bars li') || [])];
+    const reference = chart?.querySelector('.planning-full meter');
+    if (!reference || !rows.length) return;
+
+    const readout = document.createElement('p');
+    readout.className = 'score-comparison';
+    readout.setAttribute('role', 'status');
+    const bars = chart.querySelector('.planning-bars');
+    bars.after(readout);
+    chart.style.setProperty('--reference', reference.value * 100 + '%');
+
+    function compare(row) {
+        const name = row.querySelector('.planning-bar-label').firstChild.textContent.trim();
+        const gap = reference.value - row.querySelector('meter').value;
+        readout.textContent = gap === 0
+            ? '完整方案包括剪发、烫发、定型和干剪。'
+            : `${name}比完整方案${gap > 0 ? '低' : '高'} ${Math.abs(gap).toFixed(3)}`;
+        rows.forEach(item => item.classList.toggle('is-compared', item === row));
+    }
+
+    function reset() {
+        rows.forEach(row => row.classList.remove('is-compared'));
+        readout.textContent = '悬停或点选一行，查看与完整方案的得分差。';
+    }
+    rows.forEach(row => {
+        const label = row.querySelector('.planning-bar-label');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'score-action';
+        button.setAttribute('aria-label', '比较' + label.firstChild.textContent.trim() + '和完整方案');
+        label.append(button);
+        row.addEventListener('pointerenter', () => compare(row));
+        button.addEventListener('focus', () => compare(row));
+        button.addEventListener('click', () => compare(row));
+    });
+    bars.addEventListener('pointerleave', () => {
+        const focused = bars.querySelector(':focus')?.closest('li');
+        if (focused) compare(focused);
+        else reset();
+    });
+    bars.addEventListener('focusout', reset);
+    reset();
 }
 
 function initPrinciplesFilm(root) {
@@ -165,3 +225,129 @@ function initPrinciplesFilm(root) {
         });
     });
 }
+
+// Leave the original media links usable when native dialogs are unavailable.
+const mediaDialog = document.getElementById('media-dialog');
+const mediaContent = mediaDialog.querySelector('.media-content');
+const zoomButton = mediaDialog.querySelector('.media-zoom');
+
+function setMediaZoom(zoomed, x = 50, y = 50) {
+    mediaContent.classList.toggle('actual-size', zoomed);
+    zoomButton.textContent = zoomed ? '适应窗口' : '原始尺寸';
+    if (zoomed) {
+        mediaContent.scrollLeft = mediaContent.scrollWidth * x / 100 - mediaContent.clientWidth / 2;
+        mediaContent.scrollTop = mediaContent.scrollHeight * y / 100 - mediaContent.clientHeight / 2;
+    }
+}
+
+function openMedia(title, media) {
+    mediaDialog.querySelector('#media-title').textContent = title;
+    mediaContent.replaceChildren(media);
+    zoomButton.hidden = media.tagName !== 'IMG';
+    setMediaZoom(false);
+    mediaDialog.showModal();
+}
+
+mediaDialog.querySelector('.media-close').addEventListener('click', () => mediaDialog.close());
+mediaDialog.addEventListener('click', event => {
+    if (event.target === mediaDialog) mediaDialog.close();
+});
+mediaDialog.addEventListener('close', () => {
+    const video = mediaContent.querySelector('video');
+    if (video) {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+    }
+    mediaContent.replaceChildren();
+});
+zoomButton.addEventListener('click', () => setMediaZoom(!mediaContent.classList.contains('actual-size')));
+
+function plainClick(event) {
+    return !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+}
+
+document.addEventListener('click', event => {
+    const link = event.target.closest('.planning-agent-case a[href$=".mp4"]');
+    if (!link || !plainClick(event) || !mediaDialog.showModal) return;
+    event.preventDefault();
+    const video = document.createElement('video');
+    video.controls = true;
+    video.playsInline = true;
+    video.src = link.href;
+    openMedia('发型互换 A → B · Agent 规划', video);
+    video.play().catch(() => {});
+});
+
+document.addEventListener('play', event => {
+    if (!event.target.matches('video:not(.portrait-orbit)')) return;
+    document.querySelectorAll('video:not(.portrait-orbit)').forEach(video => {
+        if (video !== event.target) video.pause();
+    });
+}, true);
+
+const workbenchPoints = {
+    'workbench-edit': [[17, 66, '选择操作步骤'], [42, 33, '查看选中发束'], [89, 62, '调整修剪参数']],
+    'workbench-process': [[40, 41, '观察剪发动作'], [36, 78, '切换回放视角'], [48, 93, '切换剪烫染步骤']],
+    'workbench-compare': [[27, 37, '原始发型'], [69, 37, '阶段结果'], [53, 10, '选择对比阶段']]
+};
+
+function initWorkbenchPreview(panel) {
+    const image = panel.querySelector('img');
+    const link = panel.querySelector('figcaption a');
+    if (!image || !link || !mediaDialog.showModal) return;
+    const title = panel.querySelector('h4').textContent;
+    const frame = document.createElement('div');
+    frame.className = 'preview-frame';
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'preview-trigger';
+    trigger.setAttribute('aria-label', '放大截图：' + image.alt);
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    image.replaceWith(frame);
+    frame.append(trigger);
+    trigger.append(image);
+
+    function showImage(point) {
+        const preview = image.cloneNode();
+        preview.loading = 'eager';
+        openMedia(point ? title + ' · ' + point[2] : title, preview);
+        if (point) setMediaZoom(true, point[0], point[1]);
+    }
+
+    trigger.addEventListener('click', () => showImage());
+    link.textContent = '放大截图';
+    link.setAttribute('aria-label', '放大截图：' + title);
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+        if (!plainClick(event)) return;
+        event.preventDefault();
+        showImage();
+    });
+    workbenchPoints[panel.id]?.forEach((point, index) => {
+        const pin = document.createElement('button');
+        pin.type = 'button';
+        pin.className = 'preview-pin';
+        pin.style.left = point[0] + '%';
+        pin.style.top = point[1] + '%';
+        pin.textContent = index + 1;
+        pin.setAttribute('aria-label', point[2]);
+        pin.setAttribute('aria-haspopup', 'dialog');
+        pin.addEventListener('click', () => showImage(point));
+        frame.append(pin);
+    });
+}
+
+const citation = document.querySelector('.citation');
+citation.querySelector('[data-cite-url]').textContent = 'https://gwenstadii.github.io/monohair-io/';
+citation.querySelector('button').addEventListener('click', async () => {
+    const source = citation.querySelector('pre');
+    const status = citation.querySelector('[role="status"]');
+    try {
+        await navigator.clipboard.writeText(source.textContent);
+        status.textContent = '已复制';
+    } catch {
+        window.getSelection().selectAllChildren(source);
+        status.textContent = '已选中，请手动复制';
+    }
+});

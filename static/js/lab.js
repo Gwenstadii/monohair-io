@@ -38,9 +38,11 @@
             const scale = 1 - .18 * Math.min(distance, 2);
             const tilt = Math.sign(offset) * Math.min(distance, 1) * 10;
             card.style.transform = `translateX(-50%) translateX(${left}%) scale(${scale}) rotateY(${tilt}deg)`;
-            card.style.opacity = Math.max(0, 1 - distance * .35);
+            // Opaque side cards keep the next cover from bleeding through while sliding.
+            card.style.filter = `brightness(${1 - .32 * Math.min(2, distance)})`;
+            card.style.opacity = Math.min(1, 3 - distance);
             card.style.zIndex = String(10 - Math.round(distance * 2));
-            card.style.visibility = distance >= 3 ? 'hidden' : '';
+            card.style.pointerEvents = distance >= 3 ? 'none' : '';
         });
     }
 
@@ -185,7 +187,11 @@
         }
     }, { passive: false });
 
-    carousel.addEventListener('keydown', event => {
+    document.addEventListener('keydown', event => {
+        if (!carousel.contains(event.target)) {
+            if (event.target !== document.body || !carousel.matches(':hover') ||
+                !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        }
         if (event.key === 'Escape' && !player.hidden) return closeVideo();
         if (event.target === video || event.metaKey || event.ctrlKey || event.altKey) return;
         const index = { ArrowLeft: active - 1, ArrowRight: active + 1, Home: 0, End: cards.length - 1 }[event.key];

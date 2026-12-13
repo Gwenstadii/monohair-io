@@ -53,7 +53,8 @@
     left: 50%;
     top: 0;
     width: var(--card-width);
-    transition: transform .63s cubic-bezier(.22,.8,.24,1), opacity .44s;
+    transition: transform .42s cubic-bezier(.22,.8,.24,1), opacity .42s, filter .42s;
+    backface-visibility: hidden;
 }
 .lab-deck.dragging, .lab-deck.dragging .lab-slide { cursor: grabbing; }
 .lab-deck.dragging .lab-slide, .lab-deck.instant .lab-slide { transition: none; }

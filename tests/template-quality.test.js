@@ -71,6 +71,14 @@ assert.deepEqual([...rendered[0].matchAll(/hair-principles\.mp4#t=(\d+)"/g)].map
 assert.equal(projectConfig['page-links'].find(link => link.href === '#comparison')?.after, '#workbench');
 const planning = rendered[1];
 const workbench = rendered[2];
+assert.equal([...index.matchAll(/name="specimen-plan"/g)].length, 2, 'both stages of the cut should be available');
+for (const view of ['front', 'side', 'back']) {
+  assert.ok(fs.statSync(path.join(root, 'static/assets/monohair/outline-' + view + '.webp')).size > 0);
+}
+assert.equal(fs.readFileSync(path.join(root, 'static/assets/hair-lab-brief.pdf')).toString('ascii', 0, 5), '%PDF-');
+assert.match(index, /<dialog[^>]+aria-labelledby="media-title"/);
+assert.equal(new Set([...index.matchAll(/data-avg="([\d.]+)"/g)].map(match => match[1])).size, 3, 'show a distinct mean strand length for each model');
+
 const gallery = index.match(/<figure class="portrait"[\s\S]*?<\/figure>/)[0];
 const portraits = [...gallery.matchAll(/<div class="portrait-card" data-portrait-model="([^"]+)"([^>]*)>/g)];
 assert.deepEqual(portraits.map(([, name]) => name), ['wavy', 'lob', 'curly']);
