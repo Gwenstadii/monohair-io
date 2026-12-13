@@ -140,15 +140,28 @@ function initPrinciplesFilm(root) {
     const video = root?.querySelector('.principles-film video');
     if (!video) return;
 
-    root.querySelector('.principles-chapters')?.addEventListener('click', (event) => {
-        const link = event.target.closest('a');
-        if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || video.error) return;
+    const links = [...root.querySelectorAll('.principles-chapters a')];
+    const starts = links.map(link => Number(new URLSearchParams(link.hash.slice(1)).get('t')));
+    let active = -1;
 
-        const start = Number(new URLSearchParams(link.hash.slice(1)).get('t'));
-        event.preventDefault();
-        video.currentTime = start;
-        video.scrollIntoView({ block: 'start' });
-        video.focus({ preventScroll: true });
-        video.play().catch(() => {});
+    function updateChapter() {
+        const next = starts.findLastIndex(start => start <= video.currentTime);
+        if (next === active) return;
+        links[active]?.removeAttribute('aria-current');
+        links[next]?.setAttribute('aria-current', 'time');
+        active = next;
+    }
+
+    video.addEventListener('timeupdate', updateChapter);
+    video.addEventListener('seeked', updateChapter);
+    links.forEach((link, index) => {
+        link.addEventListener('click', event => {
+            if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || video.error) return;
+            event.preventDefault();
+            video.currentTime = starts[index];
+            video.scrollIntoView({ block: 'center' });
+            video.focus({ preventScroll: true });
+            video.play().catch(() => {});
+        });
     });
 }

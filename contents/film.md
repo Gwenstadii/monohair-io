@@ -1,36 +1,45 @@
-从影像里的发丝纹理出发，看系统如何估计发丝方向、重建三维曲线，再用几何操作预测剪烫后的发型。
+从多角度拍摄头部，到重建每根发丝，再看系统如何从目标发型反推剪烫步骤。
 
+<div class="principles-layout">
 <figure class="principles-film">
-<video controls playsinline preload="none" width="3840" height="2160" poster="static/assets/monohair/hair-principles-poster.jpg" src="static/assets/monohair/hair-principles-4k.mp4" aria-label="发丝重建原理短片"></video>
-<figcaption><span>4K UHD · 03:08 · 含原配乐</span><a href="static/assets/monohair/hair-principles-4k.mp4">单独打开视频 ↗</a></figcaption>
+<video controls playsinline preload="none" width="960" height="544" poster="static/assets/monohair/hair-principles-poster.jpg" src="static/assets/monohair/hair-principles.mp4" aria-label="头部与发丝重建、剪烫规划原理短片"></video>
+<figcaption><span>04:37 · 含中文字幕</span><a href="static/assets/monohair/hair-principles.mp4">单独打开视频 ↗</a></figcaption>
 </figure>
-
 <div class="principles-guide">
 <h3>短片导览</h3>
 <ol class="principles-chapters">
 <li>
-<a href="static/assets/monohair/hair-principles-4k.mp4#t=10">
-<img src="static/assets/monohair/principles-direction.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
-<span class="chapter-time"><span aria-hidden="true">▶</span> 00:10</span>
-<strong>从纹理读出发丝方向</strong>
+<a href="static/assets/monohair/hair-principles.mp4#t=16">
+<img src="static/assets/monohair/principles-head.jpg" width="960" height="544" alt="" loading="lazy" decoding="async">
+<span class="chapter-time"><span aria-hidden="true">▶</span> 00:16</span>
+<strong>多视角重建头部</strong>
+<span class="chapter-description">从不同角度的照片还原头部表面。</span>
 </a>
-<p>用不同角度的滤波器扫描局部纹理，把响应最强的角度作为画面中这一小段发丝的走向。</p>
 </li>
 <li>
-<a href="static/assets/monohair/hair-principles-4k.mp4#t=26">
-<img src="static/assets/monohair/principles-tracing.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
-<span class="chapter-time"><span aria-hidden="true">▶</span> 00:26</span>
-<strong>从多个视角重建三维发丝</strong>
+<a href="static/assets/monohair/hair-principles.mp4#t=84">
+<img src="static/assets/monohair/principles-tracing.jpg" width="960" height="544" alt="" loading="lazy" decoding="async">
+<span class="chapter-time"><span aria-hidden="true">▶</span> 01:24</span>
+<strong>从纹理追踪发丝</strong>
+<span class="chapter-description">估计发丝方向，追踪出三维曲线。</span>
 </a>
-<p>结合不同视角约束空间方向，由网络估计遮挡区域哪里有头发、发丝朝哪里走，再沿方向场追踪出发丝曲线。</p>
 </li>
 <li>
-<a href="static/assets/monohair/hair-principles-4k.mp4#t=80">
-<img src="static/assets/monohair/principles-cutting.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
-<span class="chapter-time"><span aria-hidden="true">▶</span> 01:20</span>
-<strong>用几何预测剪烫后的形状</strong>
+<a href="static/assets/monohair/hair-principles.mp4#t=167">
+<img src="static/assets/monohair/principles-cutting.jpg" width="960" height="544" alt="" loading="lazy" decoding="async">
+<span class="chapter-time"><span aria-hidden="true">▶</span> 02:47</span>
+<strong>分区剪发与烫发</strong>
+<span class="chapter-description">用剪切面确定长度，用卷杠改变卷度。</span>
 </a>
-<p>剪发用裁剪面确定保留长度，烫发改变曲线的卷曲形状，定型沿目标发流调整发丝走向。</p>
+</li>
+<li>
+<a href="static/assets/monohair/hair-principles.mp4#t=220">
+<img src="static/assets/monohair/principles-planning.jpg" width="960" height="544" alt="" loading="lazy" decoding="async">
+<span class="chapter-time"><span aria-hidden="true">▶</span> 03:40</span>
+<strong>从目标反推剪法</strong>
+<span class="chapter-description">比较三视图轮廓，评估不同方案。</span>
+</a>
 </li>
 </ol>
+</div>
 </div>

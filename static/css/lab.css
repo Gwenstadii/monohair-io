@@ -7,12 +7,12 @@
 #showcase .lab-slide { color: var(--ink); text-decoration: none; }
 .lab-carousel button { color: inherit; cursor: pointer; font-family: inherit; }
 .lab-carousel:focus-visible, .lab-carousel :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.lab-lead h3 { margin: 0; font: 700 clamp(1.65rem, 4.2vw, 3.15rem)/1.18 var(--serif); letter-spacing: -.04em; }
+.lab-lead h3 { margin: 0; font: 700 clamp(1.65rem, 4.2vw, 3.15rem)/1.18 var(--sans); letter-spacing: -.04em; }
 .lab-lead p { max-width: 44rem; margin: .65rem 0 0; color: var(--muted); line-height: 1.7; text-wrap: pretty; }
 .lab-count, .lab-meta, .lab-help { font-family: var(--mono); font-size: .75rem; line-height: 1.6; }
 .lab-count { color: var(--accent); letter-spacing: .1em; margin: 0 0 .4rem; }
 
-.lab-carousel { --card-width: min(67vw, 52rem); --lift: 1.9rem; position: relative; margin: .7rem auto 0; }
+.lab-carousel { --card-width: min(67vw, 47.5rem); --lift: 1.9rem; position: relative; margin: .7rem auto 0; }
 .lab-viewport { position: relative; padding: var(--lift) 0 2.2rem; overflow: hidden; }
 .lab-deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; max-width: 76rem; margin: auto; padding: 0 1.25rem; }
 .lab-carousel.is-ready .lab-viewport {
@@ -118,7 +118,18 @@
 
 @media (max-width: 620px) {
     .lab-carousel { --card-width: 79vw; --lift: 1.35rem; }
-    .lab-arrow { width: 2.5rem; height: 2.5rem; }
+    .lab-carousel.is-ready {
+        display: grid;
+        grid-template-columns: 1fr 2.75rem minmax(0, min(59vw, 15rem)) 2.75rem 1fr;
+        align-items: center;
+    }
+    .lab-viewport, .lab-info, .lab-error, .lab-help { grid-column: 1 / -1; }
+    .lab-viewport { min-width: 0; padding-bottom: 1rem; }
+    .lab-arrow { position: static; transform: none; width: 2.6rem; height: 2.6rem; justify-self: center; }
+    .lab-prev { grid-area: 2 / 2; }
+    .lab-dots { grid-area: 2 / 3; }
+    .lab-next { grid-area: 2 / 4; }
+    .lab-info { justify-self: center; }
     .lab-play { bottom: .55rem; padding: .3rem .65rem .3rem .42rem; font-size: .75rem; }
 }
 
