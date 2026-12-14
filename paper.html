@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101114">
+    <title>StrandPlan 论文阅读 · HAIR LAB</title>
+    <link rel="icon" type="image/svg+xml" href="static/assets/monohair.svg">
+    <style>
+        :root {
+            color-scheme: dark;
+            --paper: #101114;
+            --sheet: #1b1d21;
+            --ink: #f0ede7;
+            --muted: #bfbab4;
+            --rule: #36363b;
+            --accent: #e4b38a;
+            font-family: system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            color: var(--ink);
+            background: var(--paper);
+        }
+        a { color: inherit; }
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        .reader-header {
+            border-block-end: 1px solid var(--rule);
+            background: var(--paper);
+        }
+        .reader-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: .75rem 1.25rem;
+            max-width: 92rem;
+            margin-inline: auto;
+            padding: .7rem clamp(1rem, 4vw, 3rem);
+        }
+        .reader-home {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            min-height: 2.5rem;
+            text-decoration: none;
+            font-weight: 750;
+            letter-spacing: .02em;
+        }
+        .reader-home span { color: var(--accent); }
+        .reader-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .reader-actions a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.5rem;
+            padding: .4rem .8rem;
+            border: 1px solid var(--rule);
+            border-radius: 2rem;
+            background: var(--sheet);
+            font-size: .84rem;
+            font-weight: 650;
+            text-decoration: none;
+        }
+        .reader-actions a:hover { border-color: var(--accent); }
+        .reader-actions .reader-open {
+            color: var(--paper);
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+        .reader-main {
+            width: min(100%, 92rem);
+            margin-inline: auto;
+            padding: clamp(.85rem, 2.5vh, 1.5rem) clamp(1rem, 4vw, 3rem) 1rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .reader-title {
+            margin: 0 0 .35rem;
+            color: var(--ink);
+            font-size: clamp(1.05rem, 2.4vw, 1.65rem);
+            line-height: 1.35;
+            text-wrap: balance;
+        }
+        .reader-meta { margin: 0 0 .85rem; color: var(--muted); font-size: .8rem; }
+        .reader-document {
+            display: block;
+            width: 100%;
+            flex: 1;
+            min-height: 24rem;
+            border: 1px solid var(--rule);
+            border-radius: .55rem;
+            background: var(--sheet);
+        }
+        .reader-fallback { margin: 2rem 1rem; color: var(--muted); text-align: center; }
+        .reader-fallback a { color: var(--accent); }
+        @media (max-width: 380px) {
+            .reader-toolbar { column-gap: .5rem; }
+            .reader-actions a { padding-inline: .55rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="reader-header">
+        <nav class="reader-toolbar" aria-label="论文工具栏">
+            <a class="reader-home" href="./" aria-label="返回 HAIR LAB 首页"><span aria-hidden="true">←</span> HAIR LAB</a>
+            <div class="reader-actions">
+                <a class="reader-open" href="static/assets/strandplan.pdf">打开原文</a>
+                <a href="static/assets/strandplan.pdf" download="StrandPlan.pdf">下载 PDF</a>
+            </div>
+        </nav>
+    </header>
+    <main class="reader-main">
+        <h1 class="reader-title" lang="en">StrandPlan: Target-Driven 3D Hair Restyling with Cuts and Perms</h1>
+        <p class="reader-meta">论文原文 · PDF · 21 页</p>
+        <object class="reader-document" data="static/assets/strandplan.pdf#view=FitH" type="application/pdf" aria-label="StrandPlan 论文阅读器">
+            <p class="reader-fallback">当前浏览器无法在页内显示 PDF。<a href="static/assets/strandplan.pdf">打开论文原文</a></p>
+        </object>
+    </main>
+</body>
+</html>
