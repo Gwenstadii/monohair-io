@@ -16,7 +16,6 @@ function setupPortrait(root) {
     const position = root.querySelector('[data-portrait-position]');
     const stage = root.querySelector('.portrait-stage');
     const status = root.querySelector('.portrait-status');
-    const load = root.querySelector('.portrait-load');
     const tools = root.querySelector('.portrait-tools');
     const viewButtons = tools.querySelectorAll('[data-view]');
     const spin = root.querySelector('[data-spin]');
@@ -26,6 +25,8 @@ function setupPortrait(root) {
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const wideScreen = matchMedia('(min-width: 760px)');
     const useHighResolution = () => wideScreen.matches && !navigator.connection?.saveData;
+    let mobileDecode;
+    let mobileProbeStarted = false;
     let index = 0;
     let selection = 0;
     let switchTimer = 0;
@@ -34,8 +35,6 @@ function setupPortrait(root) {
     const currentModel = () => cards[index].dataset;
     const shouldRotate = () => autoRotate && !reduceMotion.matches && !navigator.connection?.saveData;
     let preview;
-    let live;
-    let geometryRequest;
     let rotating = shouldRotate();
     let mode = rotating ? 'orbit' : 'still';
     let visible = false;
@@ -50,7 +49,7 @@ function setupPortrait(root) {
 
     function drawPreview() {
         pending = 0;
-        if (live || mode !== 'scrub' || !atlasReady || document.hidden) return;
+        if (mode !== 'scrub' || !atlasReady || document.hidden) return;
         const count = atlasColumns * atlasRows;
         const frame = Math.round(wrap(angle) / turn * count) % count;
         const tile = preview.naturalWidth / atlasColumns;
@@ -63,14 +62,14 @@ function setupPortrait(root) {
     }
 
     function queuePreview() {
-        if (!pending && !switching && visible && !document.hidden && !live && mode === 'scrub' && atlasReady) {
+        if (!pending && !switching && visible && !document.hidden && mode === 'scrub' && atlasReady) {
             pending = requestAnimationFrame(drawPreview);
         }
     }
 
     function showSurface() {
-        const showFrames = !switching && !live && mode === 'scrub' && atlasReady;
-        const showVideo = !switching && !live && !showFrames && videoReady && mode !== 'still';
+        const showFrames = !switching && mode === 'scrub' && atlasReady;
+        const showVideo = !switching && !showFrames && videoReady && mode !== 'still';
         frames.hidden = !showFrames;
         orbit.hidden = !showVideo;
         root.classList.toggle('portrait-preview', showFrames || showVideo);
@@ -91,7 +90,7 @@ function setupPortrait(root) {
             if (preview !== image) return;
             preview = null;
             selectView();
-            if (!live && mode === 'scrub') status.textContent = '手动视角暂时不可用，可尝试全量实时 3D。';
+            if (mode === 'scrub') status.textContent = '手动视角暂时不可用，可以切回自动旋转。';
         };
         const model = currentModel();
         image.src = useHighResolution() ? model.scrubHd : model.scrub;
@@ -110,13 +109,50 @@ function setupPortrait(root) {
         spin.textContent = value ? '暂停旋转' : '自动旋转';
     }
 
+    async function canDecodeMobileOrbit() {
+        try {
+            const result = await navigator.mediaCapabilities.decodingInfo({
+                type: 'file',
+                video: {
+                    contentType: 'video/mp4; codecs="avc1.640028"',
+                    width: 896, height: 896, bitrate: 1400000, framerate: 30
+                }
+            });
+            return result.supported && result.smooth && result.powerEfficient;
+        } catch {
+            return false;
+        }
+    }
+
+    function chooseOrbit(model) {
+        const connection = navigator.connection;
+        if (connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType)) return model.orbit;
+        if (useHighResolution()) return model.orbitHd;
+        if (!model.orbitMobile || stage.clientWidth * (devicePixelRatio || 1) <= 640) return model.orbit;
+        if (mobileDecode !== undefined) return mobileDecode ? model.orbitMobile : model.orbit;
+
+        if (!mobileProbeStarted) {
+            mobileProbeStarted = true;
+            const timeout = new Promise(resolve => setTimeout(() => resolve(false), 180));
+            Promise.race([canDecodeMobileOrbit(), timeout]).then(supported => {
+                mobileDecode = supported;
+                syncPlayback();
+            });
+        }
+        return null;
+    }
+
     function syncPlayback() {
-        if (switching || live || load.disabled || !visible || document.hidden || mode !== 'orbit' || !rotating || videoFailed) {
+        if (switching || !visible || document.hidden || mode !== 'orbit' || !rotating || videoFailed) {
             if (!orbit.paused) orbit.pause();
             return;
         }
         const model = currentModel();
-        if (!orbit.hasAttribute('src')) orbit.src = useHighResolution() ? model.orbitHd : model.orbit;
+        if (!orbit.hasAttribute('src')) {
+            const source = chooseOrbit(model);
+            if (!source) return;
+            orbit.src = source;
+        }
         const request = selection;
         orbit.play().catch(error => {
             if (request === selection && error.name === 'NotAllowedError' && mode === 'orbit') {
@@ -141,26 +177,6 @@ function setupPortrait(root) {
         showSurface();
     }
 
-    function clearLive() {
-        geometryRequest?.abort();
-        geometryRequest = null;
-        live?.dispose();
-        live = null;
-        root.classList.remove('portrait-ready');
-        load.textContent = '全量实时 3D';
-        load.disabled = false;
-        load.setAttribute('aria-pressed', 'false');
-    }
-
-    function resetLive(message = '') {
-        clearLive();
-        selectView();
-        status.textContent = message;
-        showSpin(rotating);
-        showSurface();
-        syncPlayback();
-    }
-
     function seekToAngle() {
         if (!seekOrbit || !Number.isFinite(orbit.duration)) return;
         orbit.currentTime = wrap(angle) / turn * orbit.duration;
@@ -168,7 +184,7 @@ function setupPortrait(root) {
     }
 
     function showPlayingOrbit() {
-        if (switching || mode !== 'orbit' || live || orbit.paused || orbit.readyState < 2) return;
+        if (switching || mode !== 'orbit' || orbit.paused || orbit.readyState < 2) return;
         videoReady = true;
         showSurface();
     }
@@ -178,14 +194,18 @@ function setupPortrait(root) {
     orbit.addEventListener('error', () => {
         if (switching || !orbit.hasAttribute('src')) return;
         const model = currentModel();
-        if (orbit.getAttribute('src') === model.orbitHd) {
+        if (orbit.getAttribute('src') !== model.orbit) {
+            angle = previewAngle();
+            videoReady = false;
+            seekOrbit = true;
             orbit.src = model.orbit;
+            showSurface();
             syncPlayback();
             return;
         }
         videoFailed = true;
         videoReady = false;
-        if (!live && mode === 'orbit') {
+        if (mode === 'orbit') {
             status.textContent = '旋转视频暂时不可用，可以拖动观察。';
             scrubTo(angle);
         }
@@ -198,8 +218,6 @@ function setupPortrait(root) {
         selection++;
         switching = !reduceMotion.matches;
 
-        clearLive();
-        load.disabled = switching;
         orbit.pause();
         if (orbit.hasAttribute('src')) {
             orbit.removeAttribute('src');
@@ -241,7 +259,6 @@ function setupPortrait(root) {
 
         function settle() {
             switching = false;
-            load.disabled = false;
             showSurface();
             syncPlayback();
         }
@@ -262,11 +279,11 @@ function setupPortrait(root) {
     });
 
     stage.addEventListener('pointerdown', event => {
-        if (live || !event.isPrimary || event.button !== 0) return;
+        if (!event.isPrimary || event.button !== 0) return;
         pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, angle: previewAngle(), moving: false };
     });
     stage.addEventListener('pointermove', event => {
-        if (live || pointer?.id !== event.pointerId) return;
+        if (pointer?.id !== event.pointerId) return;
         const dx = event.clientX - pointer.x;
         if (!pointer.moving) {
             if (Math.abs(dx) < 4 || Math.abs(dx) < Math.abs(event.clientY - pointer.y)) return;
@@ -281,12 +298,10 @@ function setupPortrait(root) {
     }
     viewButtons.forEach(button => button.addEventListener('click', () => {
         const view = views[button.dataset.view];
-        if (live) live.view(view);
-        else scrubTo(view);
+        scrubTo(view);
         selectView(button);
     }));
     spin.addEventListener('click', () => {
-        if (live) return live.setSpin(spin.getAttribute('aria-pressed') !== 'true');
         if (rotating) {
             rotating = false;
             autoRotate = false;
@@ -309,7 +324,6 @@ function setupPortrait(root) {
     });
     reduceMotion.addEventListener('change', event => {
         if (!event.matches) return;
-        if (live) return live.setSpin(false);
         rotating = false;
         showSpin(false);
         syncPlayback();
@@ -324,72 +338,9 @@ function setupPortrait(root) {
         queuePreview();
         syncPlayback();
     });
-    window.addEventListener('pagehide', event => {
-        orbit.pause();
-        if (!event.persisted) clearLive();
-    });
+    window.addEventListener('pagehide', () => orbit.pause());
     window.addEventListener('pageshow', syncPlayback);
 
-    load.addEventListener('click', async () => {
-        if (live) return resetLive();
-        angle = previewAngle();
-        load.disabled = true;
-        syncPlayback();
-        status.textContent = `准备加载 · ${currentModel().mb} MB`;
-        const request = new AbortController();
-        geometryRequest = request;
-        const model = currentModel();
-        let phase = 'module';
-        let view;
-        try {
-            const { openPortrait } = await import('./portrait-live.js');
-            request.signal.throwIfAborted();
-            view = await openPortrait(stage, {
-                source: model.geometry,
-                hairColor: model.hairColor ? Number(model.hairColor) : undefined,
-                signal: request.signal,
-                onPhase: (value, progress) => {
-                    if (request.signal.aborted) return;
-                    phase = value;
-                    const labels = {
-                        webgl: '初始化 3D',
-                        asset: `加载 ${model.mb} MB${progress == null ? '…' : ' · ' + progress + '%'}`,
-                        decode: '正在解码发丝…',
-                        render: '正在绘制头模…'
-                    };
-                    status.textContent = labels[value];
-                },
-                onSpin: showSpin,
-                onInteract: () => selectView(),
-                onLost: () => {
-                    if (live && live === view) resetLive('实时渲染中断，已切回轻量预览。');
-                }
-            });
-            if (request.signal.aborted) {
-                view.dispose();
-                return;
-            }
-            live = view;
-            selectView();
-            root.classList.add('portrait-ready');
-            showSurface();
-            live.view(angle);
-            status.textContent = '拖动旋转 · 滚轮或双指缩放';
-            load.textContent = '返回轻量预览';
-            load.setAttribute('aria-pressed', 'true');
-        } catch (error) {
-            if (request.signal.aborted) return;
-            console.warn('Portrait:', phase, error);
-            const message = phase === 'webgl' ? '浏览器未提供 WebGL 2。' : phase === 'render' ? '实时渲染失败。' : '实时模型未能下载或解码。';
-            resetLive(message);
-        } finally {
-            if (geometryRequest === request) {
-                geometryRequest = null;
-                load.disabled = false;
-            }
-        }
-    });
-    load.hidden = false;
     tools.hidden = false;
     showSpin(rotating);
 }

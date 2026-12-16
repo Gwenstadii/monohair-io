@@ -86,15 +86,11 @@ assert.equal([...gallery.matchAll(/<video\b/g)].length, 1, 'only the active port
 assert.match(gallery, /<video class="portrait-orbit"[^>]*preload="none"[^>]*muted[^>]*playsinline[^>]*loop/);
 assert.equal([...gallery.matchAll(/data-portrait-step="(?:-1|1)"/g)].length, 2);
 for (const [, name, attributes] of portraits) {
-  for (const key of ['orbit', 'orbit-hd', 'scrub', 'scrub-hd', 'geometry']) {
+  for (const key of ['orbit', 'orbit-hd', 'scrub', 'scrub-hd']) {
     const [, asset] = attributes.match(new RegExp('data-' + key + '="([^"]+)"'));
     assert.ok(fs.statSync(path.join(root, asset)).size > 0, name + ' must provide ' + key);
   }
-  const [, geometry] = attributes.match(/data-geometry="([^"]+)"/);
   const strands = name === 'curly' ? 143516 : 173205;
-  const portrait = require('node:zlib').gunzipSync(fs.readFileSync(path.join(root, geometry)));
-  assert.equal(portrait.toString('ascii', 0, 4), 'MHP1');
-  assert.equal(portrait.readUInt32LE(4), strands, 'each live view must keep all usable strands');
   assert.ok(attributes.includes('data-strands="' + strands.toLocaleString('en-US') + '"'));
 }
 const lab = read('lab.html');
@@ -118,8 +114,10 @@ assert.doesNotMatch(index + config + rendered.join(''), /重建记录|whole-head
 for (const [, film] of films) {
   assert.ok(fs.statSync(path.join(root, 'static/assets/monohair', film + '.mp4')).size < 100 * 1024 ** 2, 'case films must fit the GitHub file size limit');
 }
-assert.doesNotMatch(read('static/js/portrait.js'), /^import\s|portrait\.bin\.gz/m, 'initial portrait must not import WebGL or fetch full geometry');
-assert.match(read('static/js/portrait.js'), /await import\('\.\/portrait-live\.js'\)/, 'live rendering must remain lazy');
+assert.doesNotMatch(gallery + read('static/js/portrait.js'), /portrait-load|portrait-live|data-geometry|portrait\.bin\.gz/, 'the homepage should only use static turntable previews');
+const sharpMobileOrbit = gallery.match(/data-orbit-mobile="([^"]+)"/)[1];
+const originalMobileOrbit = portraits[0][2].match(/data-orbit="([^"]+)"/)[1];
+assert.ok(fs.statSync(path.join(root, sharpMobileOrbit)).size <= fs.statSync(path.join(root, originalMobileOrbit)).size, 'the sharper mobile loop must stay within the original download size');
 assert.match(planning, /<figure class="planning-flow" aria-label="[^"]+"/, 'method figure should have a descriptive name');
 assert.equal([...planning.matchAll(/<img class="planning-illustration"[^>]*alt="[^"]+"/g)].length, 3, 'each planning branch should explain its image');
 assert.match(planning, /id="planning-iou" aria-labelledby="planning-iou-title"/, 'the comparison chart should have a title and a link target');
@@ -134,7 +132,7 @@ assert.doesNotMatch(workbench, /127\.0\.0\.1|\/api\/|<canvas\b/i, 'workbench tou
 for (const [, asset] of [index, lab, ...rendered].join('\n').matchAll(/\b(?:src|href|poster)="([^"#:]+)"/g)) {
   const resolved = new URL(asset, projectBase);
   assert.ok(resolved.href.startsWith(projectBase.href), `${asset} must resolve inside the project site`);
-  const stats = fs.statSync(path.join(root, resolved.href.slice(projectBase.href.length)));
+  const stats = fs.statSync(path.join(root, resolved.pathname.slice(projectBase.pathname.length)));
   assert.ok(stats.isDirectory() || stats.size > 0, `${asset} should exist`);
 }
 assert.match(scripts, /function\s+renderSections/, 'sections should be generated from configuration');

@@ -182,10 +182,8 @@ body .container {
 .portrait-tools { display: flex; order: 1; justify-content: center; flex-wrap: wrap; align-items: center; gap: .45rem; padding: .55rem 0 .25rem; }
 .portrait-tools button { border-radius: 999px; }
 .portrait-stage:active { cursor: grabbing; }
-.portrait-ready .portrait-card[data-position="current"] .portrait-poster,
 .portrait-preview .portrait-card[data-position="current"] .portrait-poster { visibility: hidden; }
-.portrait-status, .portrait-load { position: absolute; inset: auto auto .75rem .75rem; margin: 0; }
-.portrait-load { position: static; }
+.portrait-status { position: absolute; inset: auto auto .75rem .75rem; margin: 0; }
 .portrait-status:not(:empty) { padding: .42rem; background: var(--paper); color: var(--ink); font-size: .77rem; max-width: 57%; }
 .portrait-status { z-index: 1; }
 .portrait-tools button { min-height: 2.25rem; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); font-size: .77rem; font-weight: 600; padding: .42rem .68rem; }
