@@ -65,9 +65,9 @@ const rendered = projectConfig.sections.map(({ id, nav, title }) => {
   assert.ok(nav && title, `missing display text for ${id}`);
   return parse(read(`contents/${id}.md`), { mangle: false, headerIds: false });
 });
-assert.match(rendered[0], /<video controls playsinline preload="none"[^>]*hair-principles\.mp4/, 'film should not load or autoplay before the viewer plays it');
-assert.ok(fs.statSync(path.join(root, 'static/assets/monohair/hair-principles.mp4')).size < 100 * 1024 ** 2, 'film must fit the GitHub file size limit');
-assert.deepEqual([...rendered[0].matchAll(/hair-principles\.mp4#t=(\d+)"/g)].map(([, seconds]) => Number(seconds)), [16, 84, 167, 220]);
+assert.match(rendered[0], /<video controls playsinline preload="none"[^>]*hair-principles-v2\.mp4/, 'film should not load or autoplay before the viewer plays it');
+assert.ok(fs.statSync(path.join(root, 'static/assets/monohair/hair-principles-v2.mp4')).size < 100 * 1024 ** 2, 'film must fit the GitHub file size limit');
+assert.deepEqual([...rendered[0].matchAll(/hair-principles-v2\.mp4#t=(\d+)"/g)].map(([, seconds]) => Number(seconds)), [16, 99, 182, 223]);
 assert.equal(projectConfig['page-links'].find(link => link.href === '#comparison')?.after, '#workbench');
 const planning = rendered[1];
 const workbench = rendered[2];
