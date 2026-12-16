@@ -16,7 +16,7 @@
 
     <!-- Core theme CSS (includes Bootstrap)-->
     <link type="text/css" href="static/css/main.css" rel="stylesheet" />
-    <link href="static/css/project.css" rel="stylesheet" />
+    <link href="static/css/project.css?v=flow1" rel="stylesheet" />
     <link href="static/css/lab.css" rel="stylesheet" />
 
     <!-- Bootstrap core JS-->
@@ -28,6 +28,7 @@
     <!-- Core JS-->
     <script type="text/javascript" src="static/js/scripts.js"></script>
     <script type="text/javascript" src="static/js/js-yaml.min.js"></script>
+    <script defer src="static/js/strand-field.js"></script>
     <script defer src="static/js/project.js"></script>
     <script defer src="static/js/lab.js"></script>
     <script type="module" src="static/js/portrait.js?v=preview2"></script>
@@ -35,6 +36,10 @@
 </head>
 
 <body id="page-top" class="site-loading">
+    <div class="strand-field" aria-hidden="true">
+        <canvas class="strand-lines"></canvas>
+        <canvas class="strand-particles"></canvas>
+    </div>
     <a class="skip-link" href="#sections">跳到实验内容</a>
     <div id="page-skeleton" class="page-skeleton" aria-hidden="true">
         <div class="skeleton-section skeleton-section-light">
