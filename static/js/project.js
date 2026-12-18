@@ -287,9 +287,9 @@ document.addEventListener('play', event => {
 }, true);
 
 const workbenchPoints = {
-    'workbench-edit': [[17, 66, '选择操作步骤'], [42, 33, '查看选中发束'], [89, 62, '调整修剪参数']],
-    'workbench-process': [[40, 41, '观察剪发动作'], [36, 78, '切换回放视角'], [48, 93, '切换剪烫染步骤']],
-    'workbench-compare': [[27, 37, '原始发型'], [69, 37, '阶段结果'], [53, 10, '选择对比阶段']]
+    'workbench-edit': [[13, 27, '选择操作步骤'], [43, 37, '查看选中发束'], [94, 38, '调整修剪参数']],
+    'workbench-process': [[42, 52, '观察剪发动作'], [36, 91, '拖动回放时间线'], [64, 91, '切换剪烫染步骤']],
+    'workbench-compare': [[18, 37, '原始发型'], [82, 37, '阶段结果'], [40, 91, '选择对比阶段']]
 };
 
 function initWorkbenchPreview(panel) {
