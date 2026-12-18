@@ -3,7 +3,7 @@
 <div class="workbench-tour">
 <div class="workbench-index">
 <h3 id="workbench-guide">界面导览</h3>
-<p>长卷发剪烫染示例的实录。</p>
+<p>新版工作台中的长卷发剪烫染示例。</p>
 <nav class="workbench-tabs" aria-labelledby="workbench-guide" data-workbench-tabs>
 <a id="workbench-tab-edit" href="#workbench-edit"><strong>分区编辑</strong><small>选区与操作参数</small></a>
 <a id="workbench-tab-process" href="#workbench-process"><strong>过程回放</strong><small>时间线与发束动作</small></a>
@@ -16,19 +16,19 @@
 <figcaption>
 <h4>选中要改变的发束</h4>
 <p>按整顶或前后左右分区选取，也可用画笔增减局部发束。每步单独设置参数，顺序可调整。</p>
-<a href="static/assets/workbench/workbench-edit.webp" target="_blank" rel="noopener" aria-label="查看分区编辑原图（新窗口）">查看原图 <span aria-hidden="true">↗</span></a>
+<a href="static/assets/workbench/workbench-edit.webp?v=2" target="_blank" rel="noopener" aria-label="查看分区编辑原图（新窗口）">查看原图 <span aria-hidden="true">↗</span></a>
 </figcaption>
-<img src="static/assets/workbench/workbench-edit.webp" width="2280" height="1245" alt="编辑发型界面中，头模前区的发丝以青色高亮，右栏显示平面修剪参数" loading="lazy" decoding="async">
+<img src="static/assets/workbench/workbench-edit.webp?v=2" width="1600" height="900" alt="新版工作台左侧列出造型步骤，中央以青色标记长卷发的前区发束，右侧显示平面修剪参数" loading="lazy" decoding="async">
 </figure>
 </div>
 <div class="workbench-view" id="workbench-process">
 <figure>
 <figcaption>
 <h4>沿时间线回看每一步</h4>
-<p>拖动时间线或跳到指定步骤，可暂停查看剪刀、卷杠和染发刷作用的发束。</p>
-<a href="static/assets/workbench/workbench-process.webp" target="_blank" rel="noopener" aria-label="查看过程回放原图（新窗口）">查看原图 <span aria-hidden="true">↗</span></a>
+<p>拖动底部时间线或直接选择步骤，可暂停观察剪刀、卷杠和染发刷如何作用于发束。</p>
+<a href="static/assets/workbench/workbench-process.webp?v=2" target="_blank" rel="noopener" aria-label="查看过程回放原图（新窗口）">查看原图 <span aria-hidden="true">↗</span></a>
 </figcaption>
-<img src="static/assets/workbench/workbench-process.webp" width="2280" height="1245" alt="工作台在回放剪发步骤，剪刀对准头模侧面的发束，下方列出剪发、烫发和染发步骤" loading="lazy" decoding="async">
+<img src="static/assets/workbench/workbench-process.webp?v=2" width="1600" height="900" alt="新版工作台暂停在剪刀对准发束的画面，底部显示回放时间线，右下角显示发束特写" loading="lazy" decoding="async">
 </figure>
 </div>
 <div class="workbench-view" id="workbench-compare">
@@ -36,9 +36,9 @@
 <figcaption>
 <h4>同一视角比较前后发型</h4>
 <p>并排查看原始发型与任一阶段的结果。拖动时两侧视角同步，方便比较长度、卷度和发色。</p>
-<a href="static/assets/workbench/workbench-compare.webp" target="_blank" rel="noopener" aria-label="查看前后对比原图（新窗口）">查看原图 <span aria-hidden="true">↗</span></a>
+<a href="static/assets/workbench/workbench-compare.webp?v=2" target="_blank" rel="noopener" aria-label="查看前后对比原图（新窗口）">查看原图 <span aria-hidden="true">↗</span></a>
 </figcaption>
-<img src="static/assets/workbench/workbench-compare.webp" width="2280" height="1245" alt="工作台并排显示原始长卷发和完成剪烫染后的短发预览" loading="lazy" decoding="async">
+<img src="static/assets/workbench/workbench-compare.webp?v=2" width="1600" height="900" alt="新版工作台左侧展示原始长卷发，右侧展示剪烫染后的结果，底部可切换对比阶段" loading="lazy" decoding="async">
 </figure>
 </div>
 </div>
