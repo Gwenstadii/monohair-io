@@ -29,6 +29,8 @@
     <script type="text/javascript" src="static/js/scripts.js"></script>
     <script type="text/javascript" src="static/js/js-yaml.min.js"></script>
     <script defer src="static/js/strand-field.js"></script>
+    <script defer src="static/js/engagement.js?v=likes1"></script>
+
     <script defer src="static/js/project.js"></script>
     <script defer src="static/js/lab.js"></script>
     <script type="module" src="static/js/portrait.js?v=preview2"></script>
@@ -72,6 +74,7 @@
                 <ul id="navbar-items" class="navbar-nav ms-auto me-4 my-3 my-lg-0"></ul>
                 <div class="resources nav-resources">
                     <a href="paper.html">项目简报 <span aria-hidden="true">→</span></a>
+                            <a href="StrandPlan_3DCV_Pre.html">项目摘要 <span aria-hidden="true">→</span></a>
                     <a href="https://github.com/Snowflake-Pink/monohair-repro" target="_blank" rel="noopener" aria-label="在 GitHub 打开项目仓库">GitHub · 项目仓库 <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
@@ -93,6 +96,7 @@
                         <a class="project-primary" href="#film"><span aria-hidden="true">▶</span> 观看原理短片</a>
                         <div class="resources">
                             <a href="paper.html">项目简报 <span aria-hidden="true">→</span></a>
+                            <a href="StrandPlan_3DCV_Pre.html">项目摘要 <span aria-hidden="true">→</span></a>
                             <a href="https://github.com/Snowflake-Pink/monohair-repro" target="_blank" rel="noopener" aria-label="在 GitHub 打开项目仓库">GitHub 仓库 <span aria-hidden="true">↗</span></a>
                         </div>
                         <div class="section-jumps">
@@ -264,6 +268,16 @@
             <div class="outro-copy" data-section-intro>
                 <h2 id="outro-heading">从一根发丝，<br>到一个发型。</h2>
                 <p>从影像读出方向，再把方向连成三维发丝。有了这些曲线，就能比较剪发、烫发和定型如何改变同一组发丝的形状。</p>
+                <div class="project-like" data-like-counter>
+                    <div class="project-like-copy">
+                        <h3>如果这个项目对你有帮助</h3>
+                        <p>留下一个点赞，支持我们继续完善发丝重建与发型规划展示。</p>
+                    </div>
+                    <button class="like-button" type="button" data-like-button aria-label="给项目点赞">
+                        <span aria-hidden="true">♥</span> 点赞 <strong data-like-value>—</strong>
+                    </button>
+                    <p class="project-like-status" data-like-status role="status">正在读取公开点赞数…</p>
+                </div>
                 <nav class="outro-links" aria-label="回看实验内容">
                     <a href="#film">回看原理短片 <span aria-hidden="true">↑</span></a>
                     <a href="#showcase">回看步骤演示 <span aria-hidden="true">↑</span></a>

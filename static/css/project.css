@@ -979,3 +979,48 @@ html:has(.media-dialog[open]) { overflow: hidden; }
 @media (forced-colors: active), print {
     .strand-field { display: none; }
 }
+
+/* Public appreciation counter */
+.project-actions .resources { flex-wrap: wrap; }
+.project-actions .resources a { flex: 1 1 auto; }
+.project-like {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .7rem 1rem;
+    margin-top: clamp(1.4rem, 3vw, 2.4rem);
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--accent-edge);
+    border-radius: .55rem;
+    background: linear-gradient(135deg, #e4b38a12, transparent 65%), #101114b8;
+}
+.project-like-copy h3 { margin: 0; color: var(--ink); font: 650 .98rem/1.4 var(--sans); }
+.project-like-copy p { margin: .22rem 0 0; color: var(--muted); font: .78rem/1.55 var(--sans); }
+.like-button {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2.65rem;
+    padding: .45rem .82rem;
+    border: 1px solid var(--accent-edge);
+    border-radius: 999px;
+    color: var(--ink);
+    background: var(--sheet);
+    font: 650 .82rem/1 var(--sans);
+    cursor: pointer;
+    transition: color var(--ui-speed), border-color var(--ui-speed), background-color var(--ui-speed), transform var(--ui-speed) var(--ui-ease);
+}
+.like-button:hover, .like-button:focus-visible { color: var(--paper); border-color: var(--accent); background: var(--accent); }
+.like-button > span { color: var(--accent); font-size: 1.15rem; line-height: 1; }
+.like-button:hover > span, .like-button:focus-visible > span { color: var(--paper); }
+.like-button.is-tapped { animation: like-pop 360ms var(--ui-ease); }
+.like-button strong { min-width: 1.2ch; font-variant-numeric: tabular-nums; }
+.project-like-status { grid-column: 1 / -1; margin: 0; color: var(--muted); font: .7rem/1.4 var(--mono); }
+@keyframes like-pop { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.08); } }
+@media (max-width: 560px) {
+    .project-like { grid-template-columns: 1fr; }
+    .like-button { justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .like-button.is-tapped { animation: none; }
+}
